@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>ORYTINGO — Networking Solutions</title>
+
+
+
+    <meta name="description"
+        content="ORYTINGO provides reliable networking infrastructure, Wi-Fi, CCTV, server and network security solutions for modern businesses.">
+    <link rel="canonical" href="https://orytingo.lk/network.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://orytingo.lk/network.html">
+    <meta property="og:title" content="ORYTINGO — Networking Solutions | Wi-Fi, CCTV &amp; Infrastructure">
+    <meta property="og:description"
+        content="Reliable enterprise networking infrastructure, Wi-Fi, CCTV, server racks and IT security by ORYTINGO.">
+    <meta property="og:image" content="https://orytingo.lk/logo-full.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ORYTINGO — Networking Solutions">
+    <meta name="twitter:description"
+        content="Reliable networking infrastructure, Wi-Fi, CCTV &amp; security for modern businesses.">
+    <meta name="twitter:image" content="https://orytingo.lk/logo-full.png">
+
+    <script>
+        (() => {
+            let stored = null;
+            try {
+                stored = localStorage.getItem("orytingo_theme");
+            } catch (e) {}
+            const systemDark =
+                typeof window.matchMedia === "function" &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches;
+            const isDark = stored === "dark" || (stored !== "light" && systemDark);
+            if (!isDark) {
+                document.documentElement.classList.add("white-theme");
+            }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="new.css?v=4.9">
+    <link rel="stylesheet" href="network.css?v=2.1">
+    <link rel="stylesheet" href="white-theme.css?v=1.0">
+    <link rel="icon" type="image/x-icon" href="favicon.ico?v=4">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=4">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=4">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
+    <link rel="manifest" href="site.webmanifest?v=4">
+    <meta name="theme-color" content="#ffffff">
+
+
+
+</head>
+
+<body>
+
+    <!-- BACKGROUND -->
+    <div class="bg-field" aria-hidden="true">
+        <div class="glow glow-blue"></div>
+        <div class="glow glow-violet"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+
+    <!-- NAVBAR -->
+    <header class="nav-bar" id="navBar">
+
+        <div class="nav-inner">
+
+            <a href="index.html" class="logo">
+
+                <img src="logo-light.webp" data-light-src="logo-light.webp" data-dark-src="logo.webp" alt="ORYTINGO"
+                    class="logo-mark-img" width="42" height="24" decoding="async">
+
+                <span class="logo-text">ORYTINGO</span>
+
+            </a>
+
+
+            <nav class="nav-links">
+
+                <a href="index.html">Home</a>
+
+                <a href="index.html#software">
+                    Software
+                </a>
+
+                <a href="network.html" class="active">
+                    Networking
+                </a>
+
+                <a href="index.html#about">
+                    About
+                </a>
+
+                <a href="index.html#services">
+                    Services
+                </a>
+
+                <a href="#contact">
+                    Contact
+                </a>
+
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="ink-trigger" id="themeToggle" aria-label="Switch to dark mode"
+                    aria-pressed="false" title="Switch to dark mode">
+                    <svg class="ink-trigger-svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        aria-hidden="true">
+                        <path class="ink-drop-path"
+                            d="M12 2.75C12 2.75 6 10.1 6 14.35C6 17.66 8.69 20.35 12 20.35C15.31 20.35 18 17.66 18 14.35C18 10.1 12 2.75 12 2.75Z" />
+                    </svg>
+                </button>
+
+                <div class="nav-greeting" id="navGreeting" aria-live="polite">
+                    <svg class="nav-greeting-icon" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path
+                            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
+                        </path>
+                    </svg>
+                    <span class="nav-greeting-text" id="navGreetingText">GOOD DAY</span>
+                </div>
+            </div>
+        </div>
+
+    </header>
+
+    <nav class="mobile-dock" id="mobileDock" aria-label="Mobile Navigation">
+        <div class="mobile-dock-inner">
+            <a href="index.html" class="mobile-dock-item" data-dock="home" aria-label="Home">
+                <span class="mobile-dock-icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span>
+                <span class="mobile-dock-label">Home</span>
+            </a>
+            <a href="software.html" class="mobile-dock-item" data-dock="software" aria-label="Software">
+                <span class="mobile-dock-icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span>
+                <span class="mobile-dock-label">Software</span>
+            </a>
+            <a href="network.html" class="mobile-dock-item" data-dock="network" aria-label="Network">
+                <span class="mobile-dock-icon"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></span>
+                <span class="mobile-dock-label">Network</span>
+            </a>
+            <a href="index.html#services" class="mobile-dock-item" data-dock="service" aria-label="Services">
+                <span class="mobile-dock-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
+                <span class="mobile-dock-label">Services</span>
+            </a>
+            <button type="button" class="mobile-dock-item" id="mobileDockMore" data-dock="more"
+                aria-label="More navigation items" aria-haspopup="dialog" aria-expanded="false">
+                <span class="mobile-dock-icon"><i class="fa-solid fa-bars" aria-hidden="true"></i></span>
+                <span class="mobile-dock-label">More</span>
+            </button>
+        </div>
+    </nav>
+
+
+    <div class="mobile-sheet-backdrop" id="mobileSheetBackdrop" aria-hidden="true"></div>
+    <div class="mobile-sheet" id="mobileSheet" role="dialog" aria-modal="true" aria-labelledby="mobileSheetTitle">
+        <div class="mobile-sheet-handle" aria-hidden="true"></div>
+        <div class="mobile-sheet-header">
+            <h3 class="mobile-sheet-title" id="mobileSheetTitle">Navigation</h3>
+            <button type="button" class="mobile-sheet-close" id="mobileSheetClose" aria-label="Close menu">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-sheet-body">
+            <div class="mobile-sheet-group">
+                <a href="index.html" class="mobile-sheet-item" data-nav="home">
+                    <span class="mobile-sheet-icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span>
+                    <span class="mobile-sheet-label">Home</span>
+                    <span class="mobile-sheet-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+                </a>
+                <a href="software.html" class="mobile-sheet-item" data-nav="software">
+                    <span class="mobile-sheet-icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span>
+                    <span class="mobile-sheet-label">Software Solutions</span>
+                    <span class="mobile-sheet-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+                </a>
+                <a href="network.html" class="mobile-sheet-item" data-nav="network">
+                    <span class="mobile-sheet-icon"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></span>
+                    <span class="mobile-sheet-label">Network Infrastructure</span>
+                    <span class="mobile-sheet-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+                </a>
+                <a href="index.html#services" class="mobile-sheet-item" data-nav="service">
+                    <span class="mobile-sheet-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
+                    <span class="mobile-sheet-label">Our Services</span>
+                    <span class="mobile-sheet-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+                </a>
+                <a href="index.html#about" class="mobile-sheet-item" data-nav="about">
+                    <span class="mobile-sheet-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
+                    <span class="mobile-sheet-label">About OryTingo</span>
+                    <span class="mobile-sheet-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+                </a>
+                <a href="#contact" class="mobile-sheet-item" data-nav="contact">
+                    <span class="mobile-sheet-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+                    <span class="mobile-sheet-label">Contact Us</span>
+                    <span class="mobile-sheet-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+                </a>
+            </div>
+
+            <a href="#contact" class="mobile-sheet-cta">
+                <span>Start a Project</span>
+            </a>
+        </div>
+    </div>
+
+
+
+    <main>
+
+
+        <!-- =====================================================
+             NETWORK HERO
+        ====================================================== -->
+
+        <section class="network-hero">
+
+            <div class="section-inner network-hero-inner">
+
+
+                <div class="network-hero-copy">
+
+                    <p class="hero-kicker">
+                        <i class="fa-solid fa-network-wired"></i>
+                        Networking Solutions
+                    </p>
+
+
+                    <h1>
+                        Infrastructure that
+                        <span>keeps you connected.</span>
+                    </h1>
+
+
+                    <p class="network-hero-desc">
+
+                        From structured cabling and business Wi-Fi
+                        to servers, CCTV and network security,
+                        ORYTINGO designs and deploys reliable
+                        infrastructure built around the way your
+                        business works.
+
+                    </p>
+
+
+                    <div class="network-hero-actions">
+
+                        <a href="#services" class="btn btn-violet">
+
+                            <i class="fa-solid fa-arrow-down"></i>
+
+                            Explore Services
+
+                        </a>
+
+
+                        <a href="#contact" class="btn btn-ghost">
+
+                            Get a Quote
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="network-mini-stats">
+
+                        <div>
+
+                            <strong>40+</strong>
+
+                            <span>
+                                Networks deployed
+                            </span>
+
+                        </div>
+
+
+                        <div>
+
+                            <strong>99.9%</strong>
+
+                            <span>
+                                Reliability focused
+                            </span>
+
+                        </div>
+
+
+                        <div>
+
+                            <strong>24/7</strong>
+
+                            <span>
+                                Infrastructure ready
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- NETWORK VISUAL -->
+
+                <div class="network-visual">
+
+                    <div class="network-orbit orbit-one"></div>
+
+                    <div class="network-orbit orbit-two"></div>
+
+
+                    <div class="network-core">
+
+                        <div class="core-icon">
+
+                            <i class="fa-solid fa-server"></i>
+
+                        </div>
+
+                        <span>
+                            ORYTINGO
+                        </span>
+
+                        <small>
+                            NETWORK CORE
+                        </small>
+
+                    </div>
+
+
+                    <div class="network-node node-1">
+
+                        <i class="fa-solid fa-wifi"></i>
+
+                        <span>Wi-Fi</span>
+
+                    </div>
+
+
+                    <div class="network-node node-2">
+
+                        <i class="fa-solid fa-video"></i>
+
+                        <span>CCTV</span>
+
+                    </div>
+
+
+                    <div class="network-node node-3">
+
+                        <i class="fa-solid fa-database"></i>
+
+                        <span>Server</span>
+
+                    </div>
+
+
+                    <div class="network-node node-4">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <span>Security</span>
+
+                    </div>
+
+
+                    <div class="network-node node-5">
+
+                        <i class="fa-solid fa-network-wired"></i>
+
+                        <span>LAN</span>
+
+                    </div>
+
+                    <div class="network-node node-6">
+
+                        <i class="fa-solid fa-router"></i>
+
+                        <span>Router</span>
+
+                    </div>
+
+
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             INTRO
+        ====================================================== -->
+
+        <section class="network-intro">
+
+            <div class="section-inner">
+
+                <div class="network-intro-grid">
+
+
+                    <div>
+
+                        <p class="eyebrow-violet">
+                            CONNECTED BY DESIGN
+                        </p>
+
+                        <h2>
+                            Your network is the
+                            foundation of everything.
+                        </h2>
+
+                    </div>
+
+
+                    <div>
+
+                        <p>
+
+                            A good network is more than connecting
+                            computers. It connects your people,
+                            applications, data, security systems
+                            and everyday operations.
+
+                        </p>
+
+                        <p>
+
+                            ORYTINGO plans the infrastructure,
+                            installs the right technology and
+                            configures everything to work together
+                            as one dependable environment.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             SERVICES
+        ====================================================== -->
+
+        <section class="network-services" id="services">
+
+            <div class="section-inner">
+
+
+                <div class="section-head">
+
+                    <p class="eyebrow-orange">
+                        WHAT WE PROVIDE
+                    </p>
+
+                    <h2>
+                        Complete networking solutions
+                    </h2>
+
+                    <p>
+                        From a small office network to a
+                        multi-location infrastructure,
+                        we build around your requirements.
+                    </p>
+
+                </div>
+
+
+
+                <div class="network-service-grid">
+
+
+                    <!-- CARD -->
+
+                    <article class="network-service-card">
+
+                        <div class="network-service-icon">
+
+                            <i class="fa-solid fa-network-wired"></i>
+
+                        </div>
+
+                        <span class="service-number">
+                            01
+                        </span>
+
+                        <h3>
+                            Network Infrastructure
+                        </h3>
+
+                        <p>
+                            Structured LAN infrastructure,
+                            switches, routers and complete
+                            network installation for reliable
+                            business connectivity.
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                LAN Installation
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Switch & Router Setup
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Structured Cabling
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Network Configuration
+                            </li>
+
+                        </ul>
+
+                    </article>
+
+
+
+                    <!-- CARD -->
+
+                    <article class="network-service-card">
+
+                        <div class="network-service-icon">
+
+                            <i class="fa-solid fa-wifi"></i>
+
+                        </div>
+
+                        <span class="service-number">
+                            02
+                        </span>
+
+                        <h3>
+                            Business Wi-Fi
+                        </h3>
+
+                        <p>
+                            Fast and stable wireless networks
+                            designed for offices, homes,
+                            hotels and commercial environments.
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Access Point Installation
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Wi-Fi Coverage Planning
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Guest Wi-Fi
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Performance Optimization
+                            </li>
+
+                        </ul>
+
+                    </article>
+
+
+
+                    <!-- CARD -->
+
+                    <article class="network-service-card">
+
+                        <div class="network-service-icon">
+
+                            <i class="fa-solid fa-video"></i>
+
+                        </div>
+
+                        <span class="service-number">
+                            03
+                        </span>
+
+                        <h3>
+                            CCTV & Security
+                        </h3>
+
+                        <p>
+                            Network-connected surveillance
+                            systems designed for visibility,
+                            monitoring and security.
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                IP Camera Installation
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                NVR Configuration
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Remote Monitoring
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                System Maintenance
+                            </li>
+
+                        </ul>
+
+                    </article>
+
+
+
+                    <!-- CARD -->
+
+                    <article class="network-service-card">
+
+                        <div class="network-service-icon">
+
+                            <i class="fa-solid fa-server"></i>
+
+                        </div>
+
+                        <span class="service-number">
+                            04
+                        </span>
+
+                        <h3>
+                            Server Infrastructure
+                        </h3>
+
+                        <p>
+                            Server installation and infrastructure
+                            management for applications, files,
+                            databases and business operations.
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Server Setup
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Storage Configuration
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Backup Solutions
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Server Maintenance
+                            </li>
+
+                        </ul>
+
+                    </article>
+
+
+
+                    <!-- CARD -->
+
+                    <article class="network-service-card">
+
+                        <div class="network-service-icon">
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                        </div>
+
+                        <span class="service-number">
+                            05
+                        </span>
+
+                        <h3>
+                            Network Security
+                        </h3>
+
+                        <p>
+                            Security-focused network configuration
+                            designed to protect devices, users
+                            and business data.
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Firewall Configuration
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Access Control
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Network Monitoring
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Security Hardening
+                            </li>
+
+                        </ul>
+
+                    </article>
+
+
+
+                    <!-- CARD -->
+
+                    <article class="network-service-card">
+
+                        <div class="network-service-icon">
+
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+
+                        </div>
+
+                        <span class="service-number">
+                            06
+                        </span>
+
+                        <h3>
+                            Maintenance & Support
+                        </h3>
+
+                        <p>
+                            Ongoing monitoring, troubleshooting
+                            and technical support to keep your
+                            infrastructure dependable.
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Network Troubleshooting
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Preventive Maintenance
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Performance Checks
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Technical Support
+                            </li>
+
+                        </ul>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="network-workers">
+            <div class="section-inner">
+
+                <div class="section-head ">
+                    <p class=" eyebrow-orange">
+
+                        Our Work
+                    </p>
+
+                    <h2>
+                        Real people.
+                        <span>Real infrastructure.</span>
+                    </h2>
+
+                    <p>
+                        Our technicians work on-site to install, configure and maintain
+                        reliable networking infrastructure for modern businesses.
+                    </p>
+                </div>
+
+                <div class="network-workers-grid">
+
+                    <!-- Worker 01 -->
+                    <div class="worker-card worker-large">
+                        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80"
+                            width="800" height="533" decoding="async" alt="Network technician working on infrastructure"
+                            loading="lazy">
+
+                        <div class="worker-overlay">
+                            <span>01</span>
+                            <div>
+                                <strong>Network Installation</strong>
+                                <small>Infrastructure &amp; Cabling</small>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Worker 02 -->
+                    <div class="worker-card">
+                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80"
+                            alt="Technician working with server equipment" loading="lazy" width="600" height="400"
+                            decoding="async">
+
+                        <div class="worker-overlay">
+                            <span>02</span>
+                            <div>
+                                <strong>Server Systems</strong>
+                                <small>Rack &amp; Configuration</small>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Worker 03 -->
+                    <div class="worker-card">
+                        <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=600&q=80"
+                            alt="IT technician working with network equipment" loading="lazy" width="600" height="400"
+                            decoding="async">
+
+                        <div class="worker-overlay">
+                            <span>03</span>
+                            <div>
+                                <strong>Network Setup</strong>
+                                <small>Business Connectivity</small>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Worker 04 -->
+                    <div class="worker-card">
+                        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=600&q=80"
+                            width="600" height="400" decoding="async" alt="Professional technical team working"
+                            loading="lazy">
+
+                        <div class="worker-overlay">
+                            <span>04</span>
+                            <div>
+                                <strong>Technical Team</strong>
+                                <small>On-Site Support</small>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PACKAGES
+        ====================================================== -->
+
+        <section class="network-packages">
+
+            <div class="section-inner">
+
+
+                <div class="section-head">
+
+                    <p class="eyebrow-orange">
+                        NETWORKING PACKAGES
+                    </p>
+
+                    <h2>
+                        Choose the right level of support
+                    </h2>
+
+                    <p>
+                        Every network is different, so our packages
+                        can be adapted to your requirements.
+                    </p>
+
+                </div>
+
+
+
+                <div class="package-grid">
+
+
+                    <!-- STARTER -->
+
+                    <article class="package-card">
+
+                        <div class="package-top">
+
+                            <span>
+                                STARTER
+                            </span>
+
+                            <i class="fa-solid fa-wifi"></i>
+
+                        </div>
+
+                        <h3>
+                            Essential Network
+                        </h3>
+
+                        <p>
+                            For homes, small offices and
+                            basic connectivity requirements.
+                        </p>
+
+                        <div class="package-price">
+
+                            <small>
+                                Starting from
+                            </small>
+
+                            <strong>
+                                Request Quote
+                            </strong>
+
+                        </div>
+
+                        <ul>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Basic LAN Setup
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Router Configuration
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Wi-Fi Setup
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Basic Troubleshooting
+                            </li>
+
+                        </ul>
+
+                        <a href="#contact" class="btn btn-ghost">
+                            Request Quote
+                        </a>
+
+                    </article>
+
+
+
+                    <!-- BUSINESS -->
+
+                    <article class="package-card featured">
+
+                        <div class="popular-badge">
+                            MOST POPULAR
+                        </div>
+
+                        <div class="package-top">
+
+                            <span>
+                                BUSINESS
+                            </span>
+
+                            <i class="fa-solid fa-building"></i>
+
+                        </div>
+
+                        <h3>
+                            Business Network
+                        </h3>
+
+                        <p>
+                            For growing businesses that need
+                            reliable and secure infrastructure.
+                        </p>
+
+                        <div class="package-price">
+
+                            <small>
+                                Starting from
+                            </small>
+
+                            <strong>
+                                Request Quote
+                            </strong>
+
+                        </div>
+
+                        <ul>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Complete LAN Setup
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Business Wi-Fi
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                CCTV Integration
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Network Security
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Ongoing Support
+                            </li>
+
+                        </ul>
+
+                        <a href="#contact" class="btn btn-violet">
+                            Request Quote
+                        </a>
+
+                    </article>
+
+
+
+                    <!-- ENTERPRISE -->
+
+                    <article class="package-card">
+
+                        <div class="package-top">
+
+                            <span>
+                                ADVANCED
+                            </span>
+
+                            <i class="fa-solid fa-server"></i>
+
+                        </div>
+
+                        <h3>
+                            Enterprise Infrastructure
+                        </h3>
+
+                        <p>
+                            For larger environments requiring
+                            advanced infrastructure and support.
+                        </p>
+
+                        <div class="package-price">
+
+                            <small>
+                                Pricing
+                            </small>
+
+                            <strong>
+                                Custom Quote
+                            </strong>
+
+                        </div>
+
+                        <ul>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Advanced Network Design
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Server Infrastructure
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Advanced Security
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Monitoring & Maintenance
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Priority Support
+                            </li>
+
+                        </ul>
+
+                        <a href="#contact" class="btn btn-ghost">
+                            Talk to Us
+                        </a>
+
+                    </article>
+
+
+                </div>
+
+                <p class="pricing-note">
+                    * Final pricing depends on site size,
+                    equipment, cabling requirements and project scope.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             PROCESS
+        ====================================================== -->
+
+        <section class="network-process">
+
+            <div class="section-inner">
+
+
+                <div class="section-head">
+
+                    <p class="eyebrow-orange">
+                        OUR PROCESS
+                    </p>
+
+                    <h2>
+                        From requirement to reliable network
+                    </h2>
+
+                </div>
+
+
+                <div class="network-process-grid">
+
+
+                    <div>
+
+                        <span>01</span>
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <h3>
+                            Assess
+                        </h3>
+
+                        <p>
+                            Understand your location,
+                            users, devices and requirements.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>02</span>
+
+                        <i class="fa-solid fa-pen-ruler"></i>
+
+                        <h3>
+                            Design
+                        </h3>
+
+                        <p>
+                            Plan the network layout,
+                            equipment and infrastructure.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>03</span>
+
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+
+                        <h3>
+                            Install
+                        </h3>
+
+                        <p>
+                            Install and configure the
+                            infrastructure professionally.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>04</span>
+
+                        <i class="fa-solid fa-flask"></i>
+
+                        <h3>
+                            Test
+                        </h3>
+
+                        <p>
+                            Test connectivity, performance
+                            and security before handover.
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>05</span>
+
+                        <i class="fa-solid fa-headset"></i>
+
+                        <h3>
+                            Support
+                        </h3>
+
+                        <p>
+                            Continue supporting and maintaining
+                            your network after deployment.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================================
+             WHY ORYTINGO
+        ====================================================== -->
+
+        <section class="network-why">
+
+            <div class="section-inner">
+
+
+                <div class="section-head">
+
+                    <p class="eyebrow-orange">
+                        WHY ORYTINGO
+                    </p>
+
+                    <h2>
+                        More than installation.
+                        We build for reliability.
+                    </h2>
+
+                </div>
+
+
+                <div class="network-benefits">
+
+
+                    <div class="benefit-card">
+
+                        <i class="fa-solid fa-compass-drafting"></i>
+
+                        <h3>
+                            Designed First
+                        </h3>
+
+                        <p>
+                            We understand your requirements
+                            before deciding on hardware,
+                            cabling or architecture.
+                        </p>
+
+                    </div>
+
+
+                    <div class="benefit-card">
+
+                        <i class="fa-solid fa-gauge-high"></i>
+
+                        <h3>
+                            Performance Focused
+                        </h3>
+
+                        <p>
+                            Networks are configured for
+                            stability, speed and everyday
+                            business workloads.
+                        </p>
+
+                    </div>
+
+
+                    <div class="benefit-card">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <h3>
+                            Security First
+                        </h3>
+
+                        <p>
+                            Security is considered from
+                            the router to the endpoint,
+                            not added as an afterthought.
+                        </p>
+
+                    </div>
+
+
+                    <div class="benefit-card">
+
+                        <i class="fa-solid fa-arrow-up-right-dots"></i>
+
+                        <h3>
+                            Built to Scale
+                        </h3>
+
+                        <p>
+                            Infrastructure designed so your
+                            network can grow alongside your
+                            business.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+
+
+
+        <!-- =====================================================
+             CTA
+        ====================================================== -->
+
+        <section class="cta network-cta" id="contact">
+
+            <div class="cta-inner">
+
+                <p class="eyebrow-violet">
+                    READY TO CONNECT?
+                </p>
+
+                <h2>
+                    Let's build your network.
+                </h2>
+
+                <p>
+                    Tell us what you need — from a simple
+                    Wi-Fi setup to a complete business
+                    network infrastructure.
+                </p>
+
+                <div class="cta-actions">
+
+                    <a href="mailto:orytingons@gmail.com" class="btn btn-primary">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        Get a Quote
+
+                    </a>
+
+                    <a href="index.html" class="btn btn-ghost">
+
+                        Back to ORYTINGO
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="site-footer">
+
+        <div class="section-inner footer-inner">
+
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">
+
+                    <img src="logo.webp" alt="ORYTINGO" class="logo-mark-img" width="38" height="22" decoding="async">
+
+                    <span class="logo-text">
+                        ORYTINGO
+                    </span>
+
+                </a>
+
+                <p>
+                    Software solutions and networking
+                    infrastructure, built by one team.
+                </p>
+
+                <div class="socials">
+
+                    <a href="https://www.facebook.com/OryTingo" aria-label="Facebook">
+
+                        <i class="fa-brands fa-facebook-f"></i>
+
+                    </a>
+
+                    <a href="#" aria-label="LinkedIn">
+
+                        <i class="fa-brands fa-linkedin-in"></i>
+
+                    </a>
+
+                    <a href="https://www.instagram.com/orytingo" aria-label="Instagram">
+
+                        <i class="fa-brands fa-instagram"></i>
+
+                    </a>
+
+                    <a href="#" aria-label="X">
+
+                        <i class="fa-brands fa-x-twitter"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="footer-col">
+
+                <h4>Quick Links</h4>
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="index.html#about">
+                    About
+                </a>
+
+                <a href="index.html#services">
+                    Services
+                </a>
+
+                <a href="#contact">
+                    Contact
+                </a>
+
+            </div>
+
+
+
+            <div class="footer-col">
+
+                <h4>Networking</h4>
+
+                <a href="#services">
+                    Network Infrastructure
+                </a>
+
+                <a href="#services">
+                    Wi-Fi Solutions
+                </a>
+
+                <a href="#services">
+                    CCTV Systems
+                </a>
+
+                <a href="#services">
+                    Server Infrastructure
+                </a>
+
+            </div>
+
+
+
+            <div class="footer-col">
+
+                <h4>Solutions</h4>
+
+                <a href="#services">
+                    Network Security
+                </a>
+
+                <a href="#services">
+                    Maintenance
+                </a>
+
+                <a href="#services">
+                    IT Support
+                </a>
+
+                <a href="#contact">
+                    Get a Quote
+                </a>
+
+            </div>
+
+
+
+            <div class="footer-col">
+
+                <h4>Contact</h4>
+
+                <a href="mailto:orytingons@gmail.com">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    orytingons@gmail.com
+
+                </a>
+
+                <a href="tel:+94713872042">
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    +94 (071) 387-2042
+
+                </a>
+
+                <span><i class="fa-solid fa-location-dot"></i> Remote &amp; on-site</span>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy;
+                <span id="year"></span>
+                ORYTINGO. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/94713872042?text=Hi%20OryTingo%2C%20I%20need%20help%20with%20your%20services."
+        class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Need Help? Chat With Us">
+        <span class="whatsapp-tooltip">
+            <strong>Need Help?</strong>
+            <span>Chat With Us</span>
+        </span>
+
+        <span class="whatsapp-icon">
+            <i class="fa-brands fa-whatsapp"></i>
+        </span>
+    </a>
+
+    <!-- ============================================================
+       [NEW ANIMATION / අලුතින් එක් කළ කොටස]
+       Top-edge Robot Mascot Scroll Animation Element
+       (පිටුව scroll කරද්දී උඩින් දුවන Robot Mascot Animation එක)
+       ============================================================ -->
+    <div id="mascot" aria-hidden="true">
+        <svg id="mascot-trail" xmlns="http://www.w3.org/2000/svg">
+            <path class="base" id="m-base" />
+            <path class="glow" id="m-glow" />
+        </svg>
+        <div id="robot">
+            <div class="tilt">
+                <div class="flip">
+                    <svg viewBox="0 0 80 90" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#5a616c" />
+                                <stop offset=".45" stop-color="#2c3139" />
+                                <stop offset="1" stop-color="#171a1f" />
+                            </linearGradient>
+                            <linearGradient id="eyeg" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#ffd0a0" />
+                                <stop offset="1" stop-color="#ff7a1a" />
+                            </linearGradient>
+                            <radialGradient id="coreg">
+                                <stop offset="0" stop-color="#fff2e0" />
+                                <stop offset=".5" stop-color="#ff8a2a" />
+                                <stop offset="1" stop-color="#ff7a1a" stop-opacity="0" />
+                            </radialGradient>
+                        </defs>
+                        <ellipse cx="40" cy="86" rx="16" ry="2.4" fill="#000" opacity=".28" />
+                        <g class="px thigh l">
+                            <rect x="31.5" y="65" width="5" height="10" rx="2.5" fill="url(#metal)" stroke="#3b4048"
+                                stroke-width=".6" />
+                            <g class="px shin l">
+                                <rect x="31.5" y="73" width="5" height="9" rx="2.5" fill="#20242a" />
+                                <rect x="29.5" y="80" width="10" height="4.5" rx="2.2" fill="#ff7a1a" />
+                            </g>
+                        </g>
+                        <g class="px thigh r">
+                            <rect x="43.5" y="65" width="5" height="10" rx="2.5" fill="url(#metal)" stroke="#3b4048"
+                                stroke-width=".6" />
+                            <g class="px shin r">
+                                <rect x="43.5" y="73" width="5" height="9" rx="2.5" fill="#20242a" />
+                                <rect x="41.5" y="80" width="10" height="4.5" rx="2.2" fill="#ff7a1a" />
+                            </g>
+                        </g>
+                        <g class="px breath">
+                            <g class="px arm l">
+                                <rect x="23" y="49" width="5" height="14" rx="2.5" fill="#20242a" stroke="#3b4048"
+                                    stroke-width=".6" />
+                                <circle cx="25.5" cy="63" r="2.4" fill="#ff7a1a" />
+                            </g>
+                            <rect x="27" y="46" width="26" height="21" rx="8" fill="url(#metal)" stroke="#3b4048"
+                                stroke-width=".8" />
+                            <path d="M31 62h18" stroke="#ff7a1a" stroke-width="1" stroke-linecap="round" opacity=".7" />
+                            <circle class="core" cx="40" cy="55" r="7" fill="url(#coreg)" />
+                            <circle cx="40" cy="55" r="2.6" fill="#fff1de" />
+                            <g class="px arm r">
+                                <rect x="52" y="49" width="5" height="14" rx="2.5" fill="#20242a" stroke="#3b4048"
+                                    stroke-width=".6" />
+                                <circle cx="54.5" cy="63" r="2.4" fill="#ff7a1a" />
+                            </g>
+                            <rect x="35" y="42" width="10" height="5" rx="2" fill="#1b1e23" />
+                            <path d="M40 15V8" stroke="#6b727d" stroke-width="1.6" stroke-linecap="round" />
+                            <circle class="bulb" cx="40" cy="6" r="3.2" fill="#ff8a2a" />
+                            <rect x="14" y="25" width="6" height="11" rx="3" fill="#ff7a1a" />
+                            <rect x="60" y="25" width="6" height="11" rx="3" fill="#ff7a1a" />
+                            <rect x="19" y="14" width="42" height="31" rx="13" fill="url(#metal)" stroke="#434952"
+                                stroke-width=".9" />
+                            <path d="M27 17.5h26" stroke="#fff" stroke-opacity=".28" stroke-width="1.4"
+                                stroke-linecap="round" />
+                            <rect x="24.5" y="21" width="31" height="19" rx="9.5" fill="#080a0d" stroke="#ff7a1a"
+                                stroke-opacity=".5" stroke-width=".8" />
+                            <rect class="eye" x="30" y="25" width="7" height="10" rx="3.5" fill="url(#eyeg)" />
+                            <rect class="eye r" x="43" y="25" width="7" height="10" rx="3.5" fill="url(#eyeg)" />
+                            <path d="M37 37.6q3 2 6 0" stroke="#ff9a4a" stroke-width="1.2" fill="none"
+                                stroke-linecap="round" />
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="theme.js?v=1.0" defer></script>
+    <script type="module" src="theme-ink.js?v=1.0"></script>
+    <script src="script.js?v=5.0" defer></script>
+
+</body>
+
+</html>

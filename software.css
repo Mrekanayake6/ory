@@ -1,0 +1,1905 @@
+/* =========================================================
+   ORYTINGO — SOFTWARE PAGE
+   ========================================================= */
+
+:root {
+    --software-accent: var(--orange);
+    --software-accent-light: var(--orange-light);
+}
+
+
+/* =========================================================
+   SOFTWARE HERO
+   ========================================================= */
+
+.software-hero {
+    position: relative;
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    padding: 92px 0 80px;
+}
+
+.software-hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: center;
+    gap: 35px;
+}
+
+.software-hero-copy {
+    max-width: 680px;
+}
+
+.software-hero-copy .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 22px;
+}
+
+.software-hero-copy .hero-kicker i {
+    color: var(--software-accent-light);
+}
+
+.software-hero-copy h1 {
+    margin: 0;
+    max-width: 720px;
+    font-size: clamp(2.8rem, 5vw, 4.6rem);
+    line-height: 1.03;
+    font-weight: 900;
+
+}
+
+.software-hero-copy h1 span {
+    display: block;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: var(--orange);
+}
+
+.software-hero-desc {
+    max-width: 620px;
+    margin: 28px 0 0;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.software-hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 34px;
+}
+
+.software-mini-stats {
+    display: flex;
+    align-items: center;
+    gap: 42px;
+    margin-top: 48px;
+}
+
+.software-mini-stats>div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.software-mini-stats strong {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.45rem;
+    line-height: 1;
+}
+
+.software-mini-stats span {
+    color: var(--text-faint);
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+
+/* =========================================================
+   SOFTWARE VISUAL
+   ========================================================= */
+
+.software-visual {
+    position: relative;
+    width: min(470px, 100%);
+    aspect-ratio: 1;
+    margin-inline: auto;
+    display: grid;
+    place-items: center;
+}
+
+.code-orbit {
+    position: absolute;
+    border: 1px solid rgba(255, 129, 62, .16);
+    border-radius: 50%;
+}
+
+.code-orbit.orbit-one {
+    width: 72%;
+    height: 72%;
+    transform: rotate(-20deg);
+}
+
+.code-orbit.orbit-two {
+    width: 88%;
+    height: 46%;
+    transform: rotate(55deg);
+    border-color: rgba(255, 156, 103, .12);
+}
+
+.software-core {
+    position: relative;
+    z-index: 5;
+    width: 160px;
+    height: 160px;
+    border: 1px solid rgba(255, 129, 62, .28);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at center,
+            rgba(255, 129, 62, .14),
+            rgba(18, 21, 27, .96) 65%);
+    box-shadow:
+        0 0 70px rgba(255, 129, 62, .12),
+        inset 0 0 40px rgba(255, 255, 255, .025);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.software-core .core-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 11px;
+    border-radius: 15px;
+    background: rgba(255, 129, 62, .12);
+    border: 1px solid rgba(255, 129, 62, .2);
+}
+
+.software-core .core-icon i {
+    color: var(--software-accent-light);
+    font-size: 20px;
+}
+
+.software-core span {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.software-core small {
+    margin-top: 3px;
+    color: var(--text-faint);
+    font-size: .53rem;
+    letter-spacing: .14em;
+}
+
+
+/* =========================================================
+   SOFTWARE NODES
+   ========================================================= */
+
+.software-node {
+    position: absolute;
+    z-index: 7;
+    min-width: 105px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(18, 21, 27, .9);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, .3);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.software-node i {
+    color: var(--software-accent-light);
+    font-size: .82rem;
+}
+
+.software-node span {
+    color: var(--text-muted);
+    font-size: .68rem;
+    font-weight: 600;
+}
+
+.software-node-1 {
+    top: 11%;
+    left: 5%;
+}
+
+.software-node-2 {
+    top: 8%;
+    right: 7%;
+}
+
+.software-node-3 {
+    right: -2%;
+    top: 47%;
+}
+
+.software-node-4 {
+    bottom: 12%;
+    right: 12%;
+}
+
+.software-node-5 {
+    bottom: 9%;
+    left: 4%;
+}
+
+.software-node-8 {
+    top: 47%;
+    left: -2%;
+}
+
+
+/* =========================================================
+   INTRO
+   ========================================================= */
+
+.software-intro {
+    padding: 100px 0;
+    
+}
+
+.software-intro-grid {
+    display: grid;
+    grid-template-columns: .95fr 1.05fr;
+    gap: 90px;
+    align-items: start;
+}
+
+.software-intro h2 {
+    max-width: 540px;
+    margin: 15px 0 0;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1.05;
+    letter-spacing: -.04em;
+}
+
+.software-intro-grid>div:last-child {
+    padding-top: 34px;
+}
+
+.software-intro-grid p {
+    max-width: 650px;
+    color: var(--text-muted);
+    line-height: 1.85;
+    margin: 0 0 20px;
+}
+
+
+/* =========================================================
+   SERVICES
+   ========================================================= */
+
+.software-services {
+    padding: 120px 0;
+}
+
+.software-service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 55px;
+}
+
+.software-service-card {
+    position: relative;
+    min-height: 390px;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background:
+        linear-gradient(145deg,
+            rgba(255, 255, 255, .045),
+            rgba(255, 255, 255, .018));
+    overflow: hidden;
+    transition:
+        opacity 420ms var(--ease),
+        transform 420ms var(--ease),
+        border-color .3s ease,
+        background .3s ease;
+}
+
+.software-service-card.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.software-service-card:hover {
+    border-color: rgba(255, 129, 62, .28);
+    background:
+        linear-gradient(145deg,
+            rgba(255, 129, 62, .06),
+            rgba(255, 255, 255, .02));
+    transform: translateY(-5px);
+}
+
+.software-service-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: rgba(255, 129, 62, .09);
+    border: 1px solid rgba(255, 129, 62, .16);
+}
+
+.software-service-icon i {
+    color: var(--software-accent-light);
+    font-size: 18px;
+}
+
+.software-service-card .service-number {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    color: var(--text-faint);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: .7rem;
+    letter-spacing: .12em;
+}
+
+.software-service-card h3 {
+    margin: 28px 0 12px;
+    font-size: 1.2rem;
+    letter-spacing: -.02em;
+}
+
+.software-service-card>p {
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-size: .88rem;
+    min-height: 75px;
+}
+
+.software-service-card ul {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.software-service-card li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text-muted);
+    font-size: .77rem;
+}
+
+.software-service-card li i {
+    color: var(--software-accent-light);
+    font-size: .65rem;
+}
+
+
+/* =========================================================
+   PACKAGES
+   ========================================================= */
+
+.software-packages {
+    padding: 120px 0;
+   
+}
+
+.package-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 55px;
+}
+
+.package-card {
+    position: relative;
+    padding: 34px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, .025);
+    display: flex;
+    flex-direction: column;
+    transition:
+        opacity 420ms var(--ease),
+        transform 420ms var(--ease),
+        border-color .3s ease;
+}
+
+.package-card.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.package-card:hover {
+    border-color: rgba(255, 129, 62, .25);
+}
+
+.package-card.featured {
+    border-color: rgba(255, 129, 62, .38);
+    background:
+        linear-gradient(145deg,
+            rgba(255, 129, 62, .07),
+            rgba(255, 255, 255, .02));
+}
+
+.package-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.package-top span {
+    color: var(--text-faint);
+    font-size: .67rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+}
+
+.package-top i {
+    color: var(--software-accent-light);
+}
+
+.package-card h3 {
+    margin: 25px 0 10px;
+    font-size: 1.4rem;
+}
+
+.package-card>p {
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-size: .86rem;
+    min-height: 72px;
+}
+
+.package-price {
+    margin: 30px 0;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.package-price small {
+    display: block;
+    color: var(--text-faint);
+    font-size: .67rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    margin-bottom: 7px;
+}
+
+.package-price strong {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.45rem;
+}
+
+.package-card ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+}
+
+.package-card li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: .78rem;
+}
+
+.package-card li i {
+    color: var(--software-accent-light);
+    font-size: .65rem;
+}
+
+.package-card .btn {
+    margin-top: 30px;
+    width: 100%;
+    justify-content: center;
+}
+
+.popular-badge {
+    position: absolute;
+    top: -1px;
+    right: 24px;
+    padding: 7px 12px;
+    border-radius: 0 0 8px 8px;
+    background: var(--software-accent);
+    color: #fff;
+    font-size: .58rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+.pricing-note {
+    margin: 25px auto 0;
+    max-width: 700px;
+    text-align: center;
+    color: var(--text-faint);
+    font-size: .72rem;
+}
+
+
+/* =========================================================
+   WHY ORYTINGO
+   ========================================================= */
+
+.software-why {
+    padding: 120px 0;
+    
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.software-benefits {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 55px;
+}
+
+.benefit-card {
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    transition:
+        opacity 420ms var(--ease),
+        transform 420ms var(--ease),
+        border-color .3s ease;
+}
+
+.benefit-card.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.benefit-card:hover {
+    border-color: rgba(255, 129, 62, .24);
+}
+
+.benefit-card>i {
+    color: var(--software-accent-light);
+    font-size: 20px;
+}
+
+.benefit-card h3 {
+    margin: 20px 0 10px;
+    font-size: 1rem;
+}
+
+.benefit-card p {
+    color: var(--text-muted);
+    font-size: .8rem;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* =========================================================
+   PROCESS
+   ========================================================= */
+
+.software-process {
+    padding: 120px 0;
+    
+}
+
+.software-process-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    margin-top: 55px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--border);
+}
+
+.software-process-grid>div {
+    position: relative;
+    padding: 30px 24px;
+    background: var(--card);
+    min-height: 235px;
+    transition:
+        opacity 420ms var(--ease),
+        transform 420ms var(--ease),
+        background .3s ease;
+}
+
+.software-process-grid>div.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.software-process-grid>div:hover {
+    background: var(--card-light);
+}
+
+.software-process-grid span {
+    display: block;
+    color: var(--text-faint);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: .68rem;
+    letter-spacing: .12em;
+}
+
+.software-process-grid i {
+    display: block;
+    margin-top: 28px;
+    color: var(--software-accent-light);
+    font-size: 19px;
+}
+
+.software-process-grid h3 {
+    margin: 18px 0 9px;
+    font-size: .98rem;
+}
+
+.software-process-grid p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: .75rem;
+    line-height: 1.65;
+}
+
+
+/* =========================================================
+   TECHNOLOGY
+   ========================================================= */
+
+.software-tech {
+    padding: 120px 0;
+   
+
+}
+
+.software-tech-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 12px;
+    margin-top: 50px;
+}
+
+.software-tech-grid>div {
+    min-height: 115px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    transition:
+        opacity 420ms var(--ease),
+        transform 420ms var(--ease),
+        border-color .3s ease,
+        background .3s ease;
+}
+
+.software-tech-grid>div.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.software-tech-grid>div:hover {
+    border-color: rgba(255, 129, 62, .25);
+    background: rgba(255, 129, 62, .035);
+}
+
+.software-tech-grid i {
+    color: var(--software-accent-light);
+    font-size: 22px;
+}
+
+.software-tech-grid span {
+    color: var(--text-muted);
+    font-size: .7rem;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   CTA
+   ========================================================= */
+
+.software-cta {
+    margin-top: 20px;
+
+
+}
+
+/* ============================================================
+   NAV ACTIVE
+============================================================ */
+
+.nav-links a.active {
+    color: var(--orange, #ff813e);
+}
+
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1200px) {
+
+    .software-hero {
+        min-height: auto;
+        padding: 92px 0 70px;
+    }
+
+    .software-hero-inner {
+        grid-template-columns: 1fr 0.9fr;
+        gap: 35px;
+    }
+
+    .software-visual {
+        width: min(450px, 100%);
+    }
+
+    .software-service-grid,
+    .package-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .software-benefits {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .software-process-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .software-tech-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+}
+
+
+@media (max-width: 992px) {
+
+    .software-hero {
+        padding: 100px 0 70px;
+    }
+
+    .software-hero-inner {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        text-align: center;
+    }
+
+    .software-hero-copy {
+        max-width: 760px;
+        margin-inline: auto;
+    }
+
+    .software-hero-copy h1 {
+        margin-inline: auto;
+    }
+
+    .software-hero-desc {
+        margin-inline: auto;
+    }
+
+    .software-hero-actions {
+        justify-content: center;
+    }
+
+    .software-mini-stats {
+        justify-content: center;
+    }
+
+    .software-visual {
+        width: min(450px, 90vw);
+        margin: 0 auto;
+    }
+
+    .software-intro-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .software-intro-grid>div:last-child {
+        padding-top: 0;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .software-hero {
+        padding: 110px 0 70px;
+    }
+
+    .software-hero-copy h1 {
+        font-size: clamp(2.5rem, 11vw, 4rem);
+    }
+
+    .software-hero-desc {
+        font-size: .92rem;
+    }
+
+    .software-hero-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .software-hero-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .software-mini-stats {
+        gap: 22px;
+        flex-wrap: wrap;
+    }
+
+    .software-core {
+        width: 144px;
+        height: 144px;
+    }
+
+    .software-core .core-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
+        margin-bottom: 9px;
+    }
+
+    .software-core .core-icon i {
+        font-size: 18px;
+    }
+
+    .software-core span {
+        font-size: .7rem;
+    }
+
+    .software-core small {
+        font-size: .5rem;
+    }
+
+    .software-node {
+        min-width: 94px;
+        padding: 10px 12px;
+        border-radius: 11px;
+    }
+
+    .software-node i {
+        font-size: .76rem;
+    }
+
+    .software-node span {
+        font-size: .63rem;
+    }
+
+    .software-service-grid,
+    .package-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .software-benefits {
+        grid-template-columns: 1fr;
+    }
+
+    .software-process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .software-process-grid>div {
+        min-height: auto;
+    }
+
+    .software-tech-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .software-intro,
+    .software-services,
+    .software-packages,
+    .software-why,
+    .software-process,
+    .software-tech {
+        padding: 85px 0;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .software-hero {
+        padding-top: 100px;
+    }
+
+    .software-mini-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .software-mini-stats strong {
+        font-size: 1.1rem;
+    }
+
+    .software-mini-stats span {
+        font-size: .57rem;
+    }
+
+    .software-visual {
+        width: min(330px, 100%);
+    }
+
+    .software-core {
+        width: 126px;
+        height: 126px;
+    }
+
+    .software-core .core-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        margin-bottom: 7px;
+    }
+
+    .software-core .core-icon i {
+        font-size: 16px;
+    }
+
+    .software-core span {
+        font-size: .64rem;
+        letter-spacing: .1em;
+    }
+
+    .software-core small {
+        font-size: .47rem;
+        letter-spacing: .12em;
+    }
+
+    .software-node {
+        min-width: auto;
+        padding: 9px 10px;
+        border-radius: 10px;
+        gap: 6px;
+    }
+
+    .software-node i {
+        font-size: .72rem;
+    }
+
+    .software-node span {
+        font-size: .58rem;
+    }
+
+    .software-node-1 {
+        left: 0;
+    }
+
+    .software-node-3 {
+        right: -3%;
+    }
+
+    .software-node-8 {
+        left: -3%;
+    }
+
+    .software-service-card,
+    .package-card,
+    .benefit-card {
+        padding: 24px;
+    }
+
+    .software-tech-grid>div {
+        min-height: 95px;
+    }
+
+}
+
+/* =========================================================
+   HERO ANIMATION
+   ========================================================= */
+
+.software-hero-copy {
+    animation: softwareHeroLeft .9s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.software-visual {
+    animation: softwareHeroRight 1s cubic-bezier(.22, 1, .36, 1) .12s both;
+}
+
+@keyframes softwareHeroLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes softwareHeroRight {
+    from {
+        opacity: 0;
+        transform: translateX(35px) scale(.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+
+/* =========================================================
+   ORBIT ANIMATION
+   ========================================================= */
+
+.code-orbit.orbit-one {
+    animation: softwareOrbitOne 18s linear infinite;
+}
+
+.code-orbit.orbit-two {
+    animation: softwareOrbitTwo 24s linear infinite;
+}
+
+@keyframes softwareOrbitOne {
+    from {
+        transform: rotate(-20deg);
+    }
+
+    to {
+        transform: rotate(340deg);
+    }
+}
+
+@keyframes softwareOrbitTwo {
+    from {
+        transform: rotate(55deg);
+    }
+
+    to {
+        transform: rotate(-305deg);
+    }
+}
+
+
+/* =========================================================
+   CORE FLOAT
+   ========================================================= */
+
+.software-core {
+    animation: softwareCoreFloat 4s ease-in-out infinite;
+}
+
+@keyframes softwareCoreFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+
+/* =========================================================
+   NODE FLOATING
+   ========================================================= */
+
+.software-node {
+    animation: softwareNodeFloat 4s ease-in-out infinite;
+}
+
+.software-node-1 {
+    animation-delay: 0s;
+}
+
+.software-node-2 {
+    animation-delay: .7s;
+}
+
+.software-node-3 {
+    animation-delay: 1.4s;
+}
+
+.software-node-4 {
+    animation-delay: 2.1s;
+}
+
+.software-node-5 {
+    animation-delay: 2.8s;
+}
+
+.software-node-8 {
+    animation-delay: 3.5s;
+}
+
+@keyframes softwareNodeFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+
+/* =========================================================
+   HOVER
+   ========================================================= */
+
+.software-service-card:hover {
+    transform: translateY(-7px);
+}
+
+.package-card:hover {
+    transform: translateY(-6px);
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+}
+
+.software-tech-grid>div:hover {
+    transform: translateY(-4px);
+}
+
+
+/* ============================================================
+   SOFTWARE HERO — MOBILE SPACING FIX
+   Match Networking Page
+============================================================ */
+
+@media (max-width: 992px) {
+
+    .software-hero {
+        padding: 60px 0 45px;
+        min-height: auto;
+    }
+
+    .software-hero-inner {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .software-hero-copy {
+        max-width: 680px;
+        margin: 0 auto;
+    }
+
+    .software-visual {
+        width: min(450px, 90vw);
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .software-hero {
+        padding: 60px 0 45px;
+    }
+
+    .software-hero-inner {
+        gap: 20px;
+    }
+
+    .software-visual {
+        width: min(400px, 90vw);
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .software-hero {
+        padding: 50px 0 35px;
+    }
+
+    .software-hero-inner {
+        gap: 10px;
+    }
+
+    .software-visual {
+        width: min(330px, 100%);
+        margin: -10px auto -25px;
+    }
+}
+
+/* ============================================================
+   ORYTINGO — SOFTWARE PROJECTS
+============================================================ */
+
+.software-projects {
+    padding: 110px 0;
+    
+
+}
+
+.software-projects .section-head {
+    max-width: 700px;
+    margin-bottom: 55px;
+}
+
+
+
+
+
+
+/* ============================================================
+   PROJECT GRID
+============================================================ */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+
+/* ============================================================
+   PROJECT CARD
+============================================================ */
+
+.project-card {
+    overflow: hidden;
+
+    background: #101216;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    transition:
+        opacity 420ms var(--ease),
+        transform 420ms var(--ease),
+        border-color .3s ease;
+}
+
+.project-card.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.project-card:hover {
+    border-color: rgba(255, 129, 62, 0.4);
+}
+
+/* ============================================================
+   PROJECT IMAGE
+============================================================ */
+
+.project-image {
+    position: relative;
+
+    height: 280px;
+
+    overflow: hidden;
+
+    background: #15171c;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.04);
+}
+
+
+/* IMAGE DARK OVERLAY */
+
+.project-image::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(to top,
+            rgba(8, 9, 11, 0.65),
+            transparent 55%);
+
+    pointer-events: none;
+}
+
+
+/* CATEGORY */
+
+.project-category {
+    position: absolute;
+
+    z-index: 2;
+
+    top: 18px;
+    left: 18px;
+
+    padding: 7px 11px;
+
+    background: rgba(8, 9, 11, 0.85);
+
+    border: 1px solid rgba(255, 129, 62, 0.35);
+
+    color: #ff813e;
+
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.1em;
+}
+
+
+/* ============================================================
+   PROJECT CONTENT
+============================================================ */
+
+.project-content {
+    padding: 28px;
+}
+
+.project-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 12px;
+}
+
+.project-title-row h3 {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.project-number {
+    color: #555861;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 13px;
+}
+
+
+.project-content>p {
+    min-height: 54px;
+
+    margin: 0 0 20px;
+
+    color: #92959d;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* ============================================================
+   TECHNOLOGIES
+============================================================ */
+
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-bottom: 25px;
+}
+
+.project-tech span {
+    padding: 6px 9px;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    color: #a7a9af;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+}
+
+
+/* ============================================================
+   PROJECT BUTTONS
+============================================================ */
+
+.project-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.project-btn {
+    min-height: 44px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 0 17px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: 0.25s ease;
+}
+
+
+/* LIVE DEMO */
+
+.project-btn-primary {
+    background: #ff813e;
+
+    color: #08090b;
+}
+
+.project-btn-primary:hover {
+    background: #ff9c67;
+    color: #08090b;
+}
+
+
+/* VIEW PROJECT */
+
+.project-btn-secondary {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    color: #d7d8dc;
+}
+
+.project-btn-secondary:hover {
+    border-color: #ff813e;
+    color: #ff813e;
+}
+
+
+/* ============================================================
+   BOTTOM CTA
+============================================================ */
+
+.projects-bottom {
+    margin-top: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+
+    padding-top: 35px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.projects-bottom p {
+    margin: 0;
+
+    color: #92959d;
+
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+}
+
+.projects-bottom .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+/* ============================================================
+   TABLET
+============================================================ */
+
+@media (max-width: 850px) {
+
+    .software-projects {
+        padding: 85px 0;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 600px) {
+
+    .software-projects {
+        padding: 70px 0;
+    }
+
+    .project-image {
+        height: 230px;
+    }
+
+    .project-content {
+        padding: 22px;
+    }
+
+    .project-title-row h3 {
+        font-size: 22px;
+    }
+
+    .project-content>p {
+        min-height: auto;
+    }
+
+    .project-actions {
+        flex-direction: column;
+    }
+
+    .project-btn {
+        width: 100%;
+    }
+
+    .projects-bottom {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+}
+
+/* ============================================================
+   ORYTINGO — BUSINESS AUTOMATION / INDUSTRIES
+============================================================ */
+
+.business-automation {
+    padding: 96px 0;
+    position: relative;
+    overflow: hidden;
+    
+}
+
+.business-automation-head {
+    max-width: 640px;
+    margin: 0 auto 48px;
+    text-align: center;
+}
+
+
+
+
+
+
+/* ============================================================
+   MARQUEE
+============================================================ */
+
+.industry-marquee {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.industry-track {
+    display: flex;
+    width: max-content;
+    gap: 20px;
+
+    animation: industryScroll 42s linear infinite;
+
+    will-change: transform;
+}
+
+.industry-marquee:hover .industry-track {
+    animation-play-state: paused;
+}
+
+
+/* ============================================================
+   CARD
+============================================================ */
+
+.industry-card {
+    position: relative;
+
+    width: 280px;
+    height: 330px;
+
+    flex: 0 0 280px;
+
+    overflow: hidden;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+
+    transition:
+        transform .3s var(--ease),
+        border-color .3s var(--ease);
+}
+
+.industry-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 129, 62, .5);
+}
+
+
+/* ============================================================
+   IMAGE
+============================================================ */
+
+.industry-card img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition:
+        transform .6s var(--ease);
+}
+
+.industry-card:hover img {
+    transform: scale(1.06);
+}
+
+
+/* ============================================================
+   OVERLAY
+============================================================ */
+
+.industry-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to top,
+        rgba(8, 9, 11, .97) 0%,
+        rgba(8, 9, 11, .78) 38%,
+        rgba(8, 9, 11, .25) 72%,
+        transparent 100%
+    );
+}
+
+
+/* ============================================================
+   CONTENT
+============================================================ */
+
+.industry-content {
+    position: absolute;
+
+    left: 22px;
+    right: 22px;
+    bottom: 22px;
+
+    z-index: 2;
+}
+
+.industry-number {
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 12px;
+
+    border: 1px solid rgba(255, 129, 62, .5);
+
+    color: var(--orange);
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: .7rem;
+    font-weight: 600;
+
+    background: rgba(8, 9, 11, .5);
+}
+
+.industry-content h3 {
+    margin: 0 0 7px;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 1.15rem;
+    font-weight: 600;
+
+    color: var(--text);
+}
+
+.industry-content p {
+    margin: 0;
+
+    color: rgba(245, 245, 245, .7);
+
+    font-family: "Inter", sans-serif;
+
+    font-size: .78rem;
+    line-height: 1.55;
+}
+
+
+/* ============================================================
+   SIDE FADE
+============================================================ */
+
+.industry-marquee::before,
+.industry-marquee::after {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+
+    width: 55px;
+
+    z-index: 5;
+
+    pointer-events: none;
+}
+
+.industry-marquee::before {
+    left: 0;
+
+    background: linear-gradient(
+        to right,
+        var(--bg),
+        transparent
+    );
+}
+
+.industry-marquee::after {
+    right: 0;
+
+    background: linear-gradient(
+        to left,
+        var(--bg),
+        transparent
+    );
+}
+
+
+/* ============================================================
+   ANIMATION
+============================================================ */
+
+@keyframes industryScroll {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(calc(-50% - 10px));
+    }
+
+}
+
+
+/* ============================================================
+   TABLET
+============================================================ */
+
+@media (max-width: 900px) {
+
+    .business-automation {
+        padding: 68px 0;
+    }
+
+    .industry-card {
+        width: 250px;
+        height: 300px;
+        flex-basis: 250px;
+    }
+
+    .industry-track {
+        gap: 16px;
+        animation-duration: 38s;
+    }
+
+}
+
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 600px) {
+
+    .business-automation {
+        padding: 68px 0;
+    }
+
+    .business-automation-head {
+        margin-bottom: 32px;
+    }
+
+    .business-automation-head h2 {
+        font-size: 1.8rem;
+    }
+
+    .business-automation-head > p {
+        font-size: .9rem;
+    }
+
+    .industry-card {
+        width: 220px;
+        height: 275px;
+        flex-basis: 220px;
+    }
+
+    .industry-track {
+        gap: 14px;
+        animation-duration: 32s;
+    }
+
+    .industry-content {
+        left: 18px;
+        right: 18px;
+        bottom: 18px;
+    }
+
+    .industry-content h3 {
+        font-size: 1.05rem;
+    }
+
+    .industry-content p {
+        font-size: .73rem;
+    }
+
+    .industry-marquee::before,
+    .industry-marquee::after {
+        width: 30px;
+    }
+
+}
+
+
+/* Business Automation — Content Reveal */
+
+.business-automation .industry-marquee {
+    transition:
+        opacity 420ms var(--ease),
+        transform 420ms var(--ease);
+}
+
+.business-automation .industry-marquee.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}

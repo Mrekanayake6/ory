@@ -1,0 +1,1374 @@
+/* ============================================================
+   ORYTINGO — Light / White Winter Theme
+   Scoped under html.white-theme (DartCodes-inspired light palette
+   with ORYTINGO signature orange & dark slate footer)
+============================================================ */
+
+html.white-theme {
+  --bg: #ffffff;
+  --bg-2: #faf8f4;
+  --card: #ffffff;
+  --card-light: #fdf6e8;
+  --surface: #faf8f4;
+  --surface-strong: #fdf6e8;
+  --border: #ece6da;
+  --border-soft: #ece6da;
+  --border-light: #d4d4d4;
+  --shadow: 0 14px 36px -14px rgba(15, 12, 8, 0.09), 0 4px 12px -4px rgba(15, 12, 8, 0.04);
+
+  --text: #0a0a0a;
+  --text-muted: #525252;
+  --text-faint: #737373;
+
+  --orange: #ff813e;
+  --orange-light: #ff9c67;
+  --orange-text: #b84a0b;
+
+  --blue: #ff813e;
+  --cyan: #b84a0b;
+  --violet: #ff813e;
+  --violet-2: #ff9c67;
+}
+
+html.white-theme body {
+  background: #ffffff;
+  color: #525252;
+}
+
+html.white-theme h1,
+html.white-theme h2,
+html.white-theme h3,
+html.white-theme h4 {
+  color: #0a0a0a;
+}
+
+html.white-theme p {
+  color: #525252;
+}
+
+html.white-theme :focus-visible {
+  outline: 2px solid #ff813e;
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   Background Field & Subtle Light Grid
+============================================================ */
+html.white-theme .bg-field {
+  background: #ffffff;
+}
+
+html.white-theme .glow-blue {
+  background: radial-gradient(
+    circle,
+    rgba(255, 129, 62, 0.09) 0%,
+    rgba(255, 156, 103, 0.035) 42%,
+    transparent 72%
+  );
+}
+
+html.white-theme .glow-violet {
+  background: radial-gradient(
+    circle,
+    rgba(255, 156, 103, 0.085) 0%,
+    rgba(255, 129, 62, 0.025) 42%,
+    transparent 72%
+  );
+}
+
+html.white-theme .grid-overlay {
+  background-image:
+    linear-gradient(rgba(10, 10, 10, 0.042) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10, 10, 10, 0.042) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, black 42%, transparent 92%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, black 42%, transparent 92%);
+}
+
+/* ============================================================
+   Keep Initial Page Loader Dark (#070707)
+============================================================ */
+html.white-theme .page-loader.radar-loader {
+  background: #070707;
+  color: #f5f5f5;
+}
+
+html.white-theme .radar-core {
+  background: radial-gradient(
+    circle,
+    rgba(7, 7, 7, 0.96) 52%,
+    rgba(7, 7, 7, 0.62) 82%,
+    transparent 100%
+  );
+}
+
+html.white-theme .radar-title {
+  color: #f5f5f5;
+}
+
+html.white-theme .radar-tagline {
+  color: rgba(245, 245, 245, 0.56);
+}
+
+html.white-theme .radar-status-text {
+  color: rgba(245, 245, 245, 0.48);
+}
+
+html.white-theme .radar-percent {
+  color: #ff9c67;
+}
+
+/* ============================================================
+   Navbar & Navigation Pills
+============================================================ */
+html.white-theme .nav-bar {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid transparent;
+}
+
+html.white-theme .nav-bar.scrolled,
+html.white-theme .nav-bar.menu-open,
+html.white-theme .nav-bar:has(.mobile-menu.open) {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-bottom: 1px solid #ece6da;
+}
+
+html.white-theme .nav-bar .logo-text {
+  color: #0a0a0a;
+}
+
+html.white-theme .nav-bar .logo-mark-img {
+  filter: drop-shadow(0 2px 6px rgba(255, 129, 62, 0.16));
+}
+
+@media (min-width: 1025px) {
+  html.white-theme .nav-links {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(255, 129, 62, 0.32);
+    box-shadow:
+      0 10px 28px -8px rgba(15, 12, 8, 0.1),
+      0 2px 8px rgba(255, 129, 62, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+
+  html.white-theme .nav-links:hover {
+    border-color: rgba(255, 129, 62, 0.55);
+    box-shadow:
+      0 12px 32px -6px rgba(15, 12, 8, 0.12),
+      0 0 18px rgba(255, 129, 62, 0.12),
+      inset 0 1px 0 #ffffff;
+  }
+}
+
+html.white-theme .nav-links a {
+  color: #525252;
+}
+
+html.white-theme .nav-links a:hover {
+  color: #0a0a0a;
+  background: #fdf6e8;
+  border-color: rgba(255, 129, 62, 0.28);
+}
+
+html.white-theme .nav-links a.active {
+  color: #b84a0b;
+  background: #fdf6e8;
+  border-color: rgba(255, 129, 62, 0.42);
+  font-weight: 600;
+}
+
+html.white-theme .nav-greeting,
+html.white-theme #navGreeting {
+  background: linear-gradient(135deg, #ff813e 0%, #d95611 100%);
+  background-color: #ff813e;
+  border: 1px solid #d95611;
+  color: #ffffff;
+  box-shadow: 0 8px 20px -8px rgba(255, 129, 62, 0.55), 0 3px 8px -3px rgba(184, 74, 11, 0.22);
+}
+
+html.white-theme .nav-greeting-icon {
+  stroke: #ffffff;
+}
+
+html.white-theme .nav-greeting-text {
+  color: #ffffff;
+}
+
+/* Ink-Drop Theme Trigger in Light Mode (outline teardrop; Dark Mode fills #FF813E) */
+html.white-theme .ink-trigger {
+  color: var(--text);
+}
+
+html.white-theme .ink-trigger:hover {
+  background: rgba(10, 10, 10, 0.05);
+  color: var(--orange);
+}
+
+html.white-theme .ink-drop-path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+}
+
+/* Legacy mobile menu fallback */
+html.white-theme .hamburger {
+  background: #ffffff;
+  border-color: #ece6da;
+}
+
+html.white-theme .hamburger:hover,
+html.white-theme .hamburger:focus-visible,
+html.white-theme .hamburger.open {
+  background: #fdf6e8;
+  border-color: rgba(255, 129, 62, 0.45);
+}
+
+html.white-theme .hamburger span {
+  background: #0a0a0a;
+}
+
+html.white-theme .hamburger.open span {
+  background: #ff813e;
+}
+
+html.white-theme .mobile-menu {
+  background: #ffffff;
+}
+
+html.white-theme .mobile-menu a {
+  color: #525252;
+  border-bottom-color: #ece6da;
+}
+
+html.white-theme .mobile-menu a:hover,
+html.white-theme .mobile-menu a:focus-visible {
+  color: #0a0a0a;
+}
+
+html.white-theme .mobile-menu a.active {
+  color: #b84a0b;
+}
+
+/* ============================================================
+   Buttons — Vibrant ORYTINGO Orange Primary & Warm Secondary
+============================================================ */
+html.white-theme .btn-primary,
+html.white-theme .btn-blue,
+html.white-theme .btn-violet,
+html.white-theme .hero-btn-primary,
+html.white-theme .project-btn-primary,
+html.white-theme .mobile-sheet-cta {
+  background: linear-gradient(135deg, #ff813e 0%, #d95611 100%);
+  background-color: #ff813e;
+  color: #ffffff !important;
+  border: 1px solid #d95611;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px -10px rgba(255, 129, 62, 0.55), 0 4px 10px -4px rgba(184, 74, 11, 0.22);
+}
+
+html.white-theme .btn-primary i,
+html.white-theme .btn-blue i,
+html.white-theme .btn-violet i,
+html.white-theme .hero-btn-primary i,
+html.white-theme .project-btn-primary i {
+  color: #ffffff;
+}
+
+html.white-theme .btn-primary:hover,
+html.white-theme .btn-blue:hover,
+html.white-theme .btn-violet:hover,
+html.white-theme .hero-btn-primary:hover,
+html.white-theme .project-btn-primary:hover {
+  background: linear-gradient(135deg, #ff8f52 0%, #b84a0b 100%);
+  background-color: #d95611;
+  border-color: #b84a0b;
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -10px rgba(255, 129, 62, 0.65), 0 6px 14px -6px rgba(184, 74, 11, 0.28);
+}
+
+html.white-theme .btn-ghost,
+html.white-theme .hero-btn-secondary,
+html.white-theme .project-btn-secondary,
+html.white-theme .ot-carousel__btn {
+  background: #ffffff;
+  background-color: #ffffff;
+  color: #0a0a0a !important;
+  border: 1px solid #e6d7c3;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px -4px rgba(184, 74, 11, 0.08), 0 1px 4px rgba(10, 10, 10, 0.04);
+}
+
+html.white-theme .btn-ghost i,
+html.white-theme .hero-btn-secondary i,
+html.white-theme .project-btn-secondary i {
+  color: #b84a0b;
+}
+
+html.white-theme .btn-ghost:hover,
+html.white-theme .hero-btn-secondary:hover,
+html.white-theme .project-btn-secondary:hover,
+html.white-theme .ot-carousel__btn:hover {
+  background: #fdf6e8;
+  background-color: #fdf6e8;
+  border-color: #ff813e;
+  color: #b84a0b !important;
+  box-shadow: 0 10px 22px -10px rgba(255, 129, 62, 0.28);
+}
+
+html.white-theme .hero-btn-secondary:hover,
+html.white-theme .project-btn-secondary:hover {
+  transform: translateY(-2px);
+}
+
+html.white-theme .btn-blue-outline,
+html.white-theme .btn-violet-outline {
+  background: #fdf6e8;
+  border-color: rgba(255, 129, 62, 0.55);
+  color: #b84a0b;
+  box-shadow: 0 4px 14px -6px rgba(255, 129, 62, 0.18);
+}
+
+html.white-theme .btn-blue-outline:hover,
+html.white-theme .btn-violet-outline:hover {
+  background: linear-gradient(135deg, #ff813e 0%, #d95611 100%);
+  border-color: #d95611;
+  color: #ffffff;
+  box-shadow: 0 12px 26px -10px rgba(255, 129, 62, 0.55);
+}
+
+/* ============================================================
+   Typography & Readable Burnt-Orange Accents
+============================================================ */
+html.white-theme .eyebrow-orange,
+html.white-theme .eyebrow-blue,
+html.white-theme .eyebrow-violet,
+html.white-theme .about-vm-eyebrow {
+  color: #b84a0b;
+}
+
+html.white-theme .hero-kicker {
+  background: #fdf6e8;
+  border: 1px solid rgba(255, 129, 62, 0.36);
+  color: #b84a0b;
+}
+
+html.white-theme .hero-kicker i {
+  color: #ff813e;
+}
+
+/* ============================================================
+   Index Hero Section
+============================================================ */
+html.white-theme .hero-stage-kicker {
+  color: #525252;
+}
+
+html.white-theme #heroCharsWrap .orytingo-char-span:nth-child(-n+3) {
+  color: #0a0a0a !important;
+}
+
+html.white-theme #heroCharsWrap .orytingo-char-span:nth-child(n+4) {
+  color: #b84a0b !important;
+}
+
+html.white-theme .hero-logo-glow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 129, 62, 0.24) 0%,
+    rgba(255, 156, 103, 0.08) 48%,
+    transparent 76%
+  );
+}
+
+html.white-theme .hero-stage-tagline {
+  color: #525252;
+}
+
+html.white-theme .hero-stage-tagline .tagline-dot {
+  color: #ff813e;
+}
+
+/* ============================================================
+   Alternating Section Canvases (#ffffff / #faf8f4)
+============================================================ */
+html.white-theme .software-tech,
+html.white-theme .why,
+html.white-theme .services-networking,
+html.white-theme .tech,
+html.white-theme .ot-team,
+html.white-theme .software-intro,
+html.white-theme .business-automation,
+html.white-theme .software-process,
+html.white-theme .network-intro,
+html.white-theme .network-workers,
+html.white-theme .network-process {
+  background: #faf8f4;
+  border-top: 1px solid #ece6da;
+  border-bottom: 1px solid #ece6da;
+}
+
+html.white-theme .pillars,
+html.white-theme .services-software,
+html.white-theme .process,
+html.white-theme .about,
+html.white-theme .software-services,
+html.white-theme .software-projects,
+html.white-theme .software-packages,
+html.white-theme .software-why,
+html.white-theme .network-services,
+html.white-theme .network-packages,
+html.white-theme .network-why {
+  background: #ffffff;
+}
+
+html.white-theme .software-why {
+  border-bottom: none;
+}
+
+/* ============================================================
+   Tech Marquee (Index)
+============================================================ */
+html.white-theme .tech-marquee-row::before {
+  background: linear-gradient(90deg, #faf8f4 10%, transparent);
+}
+
+html.white-theme .tech-marquee-row::after {
+  background: linear-gradient(270deg, #faf8f4 10%, transparent);
+}
+
+html.white-theme .tech-item {
+  color: #525252;
+}
+
+html.white-theme .tech-item i {
+  color: #ff813e;
+  filter: none;
+}
+
+html.white-theme .tech-item:hover {
+  color: #0a0a0a;
+}
+
+html.white-theme .tech-item:hover i {
+  filter: drop-shadow(0 0 8px rgba(255, 129, 62, 0.4));
+}
+
+html.white-theme .tech-line {
+  background: linear-gradient(90deg, transparent, rgba(255, 129, 62, 0.35), transparent);
+}
+
+/* ============================================================
+   Cards & Surfaces (#ffffff + #ece6da, hover #ff813e)
+============================================================ */
+html.white-theme .pillar-card,
+html.white-theme .why-card,
+html.white-theme .service-card,
+html.white-theme .about-badge,
+html.white-theme .about-vm-card,
+html.white-theme .software-service-card,
+html.white-theme .project-card,
+html.white-theme .package-card,
+html.white-theme .benefit-card,
+html.white-theme .software-tech-grid > div,
+html.white-theme .network-service-card {
+  background: #ffffff;
+  border: 1px solid #ece6da;
+  box-shadow: 0 12px 30px -14px rgba(15, 12, 8, 0.08), 0 2px 8px -2px rgba(15, 12, 8, 0.04);
+}
+
+html.white-theme .pillar-card::before,
+html.white-theme .network-service-card::before {
+  opacity: 0.12;
+}
+
+html.white-theme .pillar-card:hover,
+html.white-theme .why-card:hover,
+html.white-theme .service-card:hover,
+html.white-theme .about-vm-card:hover,
+html.white-theme .software-service-card:hover,
+html.white-theme .project-card:hover,
+html.white-theme .package-card:hover,
+html.white-theme .benefit-card:hover,
+html.white-theme .software-tech-grid > div:hover,
+html.white-theme .network-service-card:hover {
+  background: #ffffff;
+  border-color: #ff813e;
+  box-shadow: 0 18px 40px -16px rgba(255, 129, 62, 0.24), 0 6px 16px -6px rgba(15, 12, 8, 0.07);
+}
+
+html.white-theme .pillar-icon {
+  color: #ffffff;
+  box-shadow: 0 10px 22px -8px rgba(255, 129, 62, 0.48);
+}
+
+html.white-theme .pillar-list li {
+  color: #0a0a0a;
+}
+
+html.white-theme .pillar-software .pillar-list i,
+html.white-theme .pillar-networking .pillar-list i {
+  color: #ff813e;
+}
+
+html.white-theme .service-card i,
+html.white-theme .services-networking .service-card i {
+  color: #ff813e;
+}
+
+html.white-theme .services-software .service-card:hover,
+html.white-theme .services-networking .service-card:hover {
+  background: #fdf6e8;
+  border-color: #ff813e;
+}
+
+/* Process Timeline (Index) */
+html.white-theme .timeline::before {
+  background: linear-gradient(90deg, rgba(255, 129, 62, 0.55), rgba(255, 156, 103, 0.55));
+  opacity: 0.7;
+}
+
+html.white-theme .tl-num {
+  background: #fdf6e8;
+  border: 1.5px solid rgba(255, 129, 62, 0.45);
+  color: #b84a0b;
+}
+
+/* Tech Badges (Index) */
+html.white-theme .tech-badges span {
+  background: #ffffff;
+  border: 1px solid #ece6da;
+  color: #525252;
+  box-shadow: 0 4px 12px -6px rgba(15, 12, 8, 0.06);
+}
+
+html.white-theme .tech-badges span:hover {
+  background: #fdf6e8;
+  color: #0a0a0a;
+  border-color: #ff813e;
+}
+
+/* About & Vision / Mission */
+html.white-theme .about-badge::before {
+  background: radial-gradient(circle, rgba(255, 129, 62, 0.14), transparent 65%);
+}
+
+html.white-theme .about-logo-img {
+  filter: drop-shadow(0 6px 18px rgba(255, 129, 62, 0.15));
+}
+
+html.white-theme .about-vm-wrapper::before {
+  background: linear-gradient(90deg, transparent, #ece6da, transparent);
+}
+
+html.white-theme .about-vm-icon {
+  background: #fdf6e8;
+  border: 1px solid rgba(255, 129, 62, 0.28);
+  color: #ff813e;
+}
+
+html.white-theme .about-vm-card:hover .about-vm-icon {
+  background: #ff813e;
+  border-color: #ff813e;
+  color: #ffffff;
+}
+
+html.white-theme .about-vm-title {
+  color: #0a0a0a;
+}
+
+html.white-theme .about-vm-desc {
+  color: #525252;
+}
+
+/* ============================================================
+   Team Carousel
+============================================================ */
+html.white-theme .ot-team {
+  --ot-team-text: #0a0a0a;
+  --ot-team-muted: #525252;
+  --ot-team-card: #ffffff;
+  --ot-team-bg-2: #faf8f4;
+  --ot-team-line: #ece6da;
+  color: #0a0a0a;
+}
+
+html.white-theme .ot-carousel {
+  background: #ffffff;
+  border: 1px solid #ece6da;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 44px -18px rgba(15, 12, 8, 0.12);
+}
+
+html.white-theme .ot-carousel__media {
+  background: #faf8f4;
+}
+
+html.white-theme .ot-carousel__media::before {
+  background: linear-gradient(to top, rgba(10, 10, 10, 0.22), transparent 36%);
+}
+
+html.white-theme .ot-carousel__fallback {
+  color: rgba(10, 10, 10, 0.12);
+}
+
+html.white-theme .ot-carousel__panel {
+  background:
+    radial-gradient(65% 45% at 100% 0%, rgba(255, 129, 62, 0.08), transparent 72%),
+    #ffffff;
+  border-left: 1px solid #ece6da;
+}
+
+@media (max-width: 700px) {
+  html.white-theme .ot-carousel__panel {
+    border-left: 0;
+    border-top: 1px solid #ece6da;
+  }
+}
+
+html.white-theme .ot-carousel__count {
+  color: #525252;
+}
+
+html.white-theme .ot-carousel__count strong {
+  color: #0a0a0a;
+}
+
+html.white-theme .ot-carousel__role {
+  color: #b84a0b;
+}
+
+html.white-theme .ot-carousel__name {
+  color: #0a0a0a;
+}
+
+html.white-theme .ot-carousel__bio {
+  color: #525252;
+}
+
+html.white-theme .ot-carousel__social-link {
+  color: #b84a0b;
+  background: #fdf6e8;
+  border: 1px solid rgba(255, 129, 62, 0.35);
+}
+
+html.white-theme .ot-carousel__social-link:hover {
+  color: #ffffff;
+  background: #ff813e;
+  border-color: #ff813e;
+}
+
+html.white-theme .ot-carousel__controls {
+  border-top: 1px solid #ece6da;
+}
+
+html.white-theme .ot-carousel__btn:hover {
+  background: #fdf6e8;
+  border-color: #ff813e;
+  color: #b84a0b !important;
+  box-shadow: 0 8px 18px -6px rgba(255, 129, 62, 0.26);
+}
+
+html.white-theme .ot-carousel__progress span {
+  background: #ece6da;
+}
+
+html.white-theme .ot-carousel__progress span.is-active {
+  background: #ff813e;
+  box-shadow: 0 0 10px rgba(255, 129, 62, 0.35);
+}
+
+/* ============================================================
+   CTA Banner (Highlight Surface #fdf6e8)
+============================================================ */
+html.white-theme .cta {
+  margin-top: 84px;
+  background: #fdf6e8;
+  border: 1px solid rgba(255, 129, 62, 0.28);
+  box-shadow: 0 20px 44px -20px rgba(255, 129, 62, 0.22);
+}
+
+html.white-theme .cta::before {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255, 129, 62, 0.14), transparent 55%),
+    radial-gradient(circle at 82% 80%, rgba(255, 156, 103, 0.14), transparent 55%);
+}
+
+@media (max-width: 1024px) {
+  html.white-theme .cta {
+    margin-top: 56px;
+  }
+}
+
+/* ============================================================
+   Software Subpage (software.css)
+============================================================ */
+html.white-theme .software-hero-copy h1 span {
+  color: #b84a0b;
+}
+
+html.white-theme .software-hero-desc {
+  color: #525252;
+}
+
+html.white-theme .software-mini-stats strong {
+  color: #0a0a0a;
+}
+
+html.white-theme .software-mini-stats span {
+  color: #525252;
+}
+
+html.white-theme .code-orbit {
+  border-color: rgba(255, 129, 62, 0.28);
+}
+
+html.white-theme .code-orbit.orbit-two {
+  border-color: rgba(255, 156, 103, 0.26);
+}
+
+html.white-theme .software-core {
+  background: radial-gradient(circle at center, #fdf6e8 0%, #ffffff 74%);
+  border: 1px solid rgba(255, 129, 62, 0.42);
+  box-shadow: 0 18px 46px rgba(255, 129, 62, 0.16), 0 6px 20px rgba(15, 12, 8, 0.06);
+}
+
+html.white-theme .software-core .core-icon {
+  background: #fdf6e8;
+  border: 1px solid rgba(255, 129, 62, 0.35);
+}
+
+html.white-theme .software-core .core-icon i {
+  color: #ff813e;
+}
+
+html.white-theme .software-core span {
+  color: #0a0a0a;
+}
+
+html.white-theme .software-core small {
+  color: #b84a0b;
+}
+
+html.white-theme .software-node {
+  background: #ffffff;
+  border: 1px solid #ece6da;
+  box-shadow: 0 12px 28px -8px rgba(15, 12, 8, 0.12);
+}
+
+html.white-theme .software-node i {
+  color: #ff813e;
+}
+
+html.white-theme .software-node span {
+  color: #0a0a0a;
+}
+
+html.white-theme .software-intro-grid p {
+  color: #525252;
+}
+
+html.white-theme .software-service-icon {
+  background: #fdf6e8;
+  border: 1px solid rgba(255, 129, 62, 0.28);
+}
+
+html.white-theme .software-service-icon i {
+  color: #ff813e;
+}
+
+html.white-theme .software-service-card .service-number,
+html.white-theme .service-number {
+  color: #b84a0b;
+}
+
+html.white-theme .software-service-card > p,
+html.white-theme .software-service-card li {
+  color: #525252;
+}
+
+html.white-theme .software-service-card li i {
+  color: #ff813e;
+}
+
+/* Business Automation / Industry Marquee */
+html.white-theme .industry-marquee::before {
+  background: linear-gradient(to right, #faf8f4, transparent);
+}
+
+html.white-theme .industry-marquee::after {
+  background: linear-gradient(to left, #faf8f4, transparent);
+}
+
+html.white-theme .industry-card {
+  background: #101216;
+  border: 1px solid #ece6da;
+  box-shadow: 0 14px 32px -14px rgba(15, 12, 8, 0.24);
+}
+
+html.white-theme .industry-card:hover {
+  border-color: #ff813e;
+}
+
+html.white-theme .industry-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(8, 9, 11, 0.96) 0%,
+    rgba(8, 9, 11, 0.78) 40%,
+    rgba(8, 9, 11, 0.28) 74%,
+    transparent 100%
+  );
+}
+
+html.white-theme .industry-number {
+  background: rgba(10, 10, 10, 0.76);
+  border-color: rgba(255, 129, 62, 0.6);
+  color: #ff9c67;
+}
+
+html.white-theme .industry-content h3 {
+  color: #ffffff !important;
+}
+
+html.white-theme .industry-content p {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Software Projects */
+html.white-theme .project-card {
+  border-radius: var(--radius-md);
+}
+
+html.white-theme .project-image {
+  background: #faf8f4;
+}
+
+html.white-theme .project-category {
+  background: rgba(10, 10, 10, 0.86);
+  border: 1px solid rgba(255, 129, 62, 0.5);
+  border-radius: 999px;
+  color: #ff9c67;
+}
+
+html.white-theme .project-title-row h3 {
+  color: #0a0a0a;
+}
+
+html.white-theme .project-number {
+  color: #b84a0b;
+}
+
+html.white-theme .project-content > p {
+  color: #525252;
+}
+
+html.white-theme .project-tech span {
+  background: #fdf6e8;
+  border: 1px solid #ece6da;
+  border-radius: 999px;
+  color: #525252;
+}
+
+html.white-theme .projects-bottom {
+  border-top: 1px solid #ece6da;
+}
+
+html.white-theme .projects-bottom p {
+  color: #525252;
+}
+
+/* Software Tech Grid */
+html.white-theme .software-tech-grid > div:hover {
+  background: #fdf6e8;
+}
+
+html.white-theme .software-tech-grid i {
+  color: #ff813e;
+}
+
+html.white-theme .software-tech-grid span {
+  color: #0a0a0a;
+}
+
+/* Packages (Software & Network) */
+html.white-theme .package-card {
+  border-radius: var(--radius-lg);
+}
+
+html.white-theme .package-card.featured {
+  background: #fdf6e8;
+  border: 1px solid #ff813e;
+  box-shadow: 0 22px 46px -20px rgba(255, 129, 62, 0.28);
+}
+
+html.white-theme .popular-badge {
+  background: linear-gradient(135deg, #ff813e 0%, #d95611 100%);
+  color: #ffffff;
+}
+
+html.white-theme .package-top span {
+  color: #b84a0b;
+}
+
+html.white-theme .package-top i {
+  color: #ff813e;
+}
+
+html.white-theme .package-card > p {
+  color: #525252;
+}
+
+html.white-theme .package-price {
+  border-top-color: #ece6da;
+  border-bottom-color: #ece6da;
+}
+
+html.white-theme .package-price small {
+  color: #525252;
+}
+
+html.white-theme .package-price strong {
+  color: #b84a0b;
+}
+
+html.white-theme .package-card li {
+  color: #525252;
+}
+
+html.white-theme .package-card li i {
+  color: #ff813e;
+}
+
+html.white-theme .pricing-note {
+  color: #525252;
+}
+
+/* Software Process */
+html.white-theme .software-process-grid {
+  background: #ece6da;
+  border: 1px solid #ece6da;
+  box-shadow: 0 12px 30px -14px rgba(15, 12, 8, 0.07);
+}
+
+html.white-theme .software-process-grid > div {
+  background: #ffffff;
+}
+
+html.white-theme .software-process-grid > div:hover {
+  background: #fdf6e8;
+}
+
+html.white-theme .software-process-grid span {
+  color: #b84a0b;
+}
+
+html.white-theme .software-process-grid i {
+  color: #ff813e;
+}
+
+html.white-theme .software-process-grid p {
+  color: #525252;
+}
+
+/* Software & Network Benefit Cards */
+html.white-theme .benefit-card > i {
+  color: #ff813e;
+}
+
+html.white-theme .benefit-card p {
+  color: #525252;
+}
+
+/* ============================================================
+   Network Subpage (network.css)
+============================================================ */
+html.white-theme .network-hero h1 span {
+  color: #b84a0b;
+}
+
+html.white-theme .network-hero-desc {
+  color: #525252;
+}
+
+html.white-theme .network-mini-stats strong {
+  color: #b84a0b;
+}
+
+html.white-theme .network-mini-stats span {
+  color: #525252;
+}
+
+html.white-theme .network-orbit {
+  border-color: rgba(255, 129, 62, 0.28);
+}
+
+html.white-theme .network-orbit.orbit-two {
+  border-color: rgba(255, 156, 103, 0.24);
+}
+
+html.white-theme .network-core {
+  background: radial-gradient(circle at center, #fdf6e8 0%, #ffffff 74%);
+  border: 1px solid rgba(255, 129, 62, 0.42);
+  box-shadow: 0 18px 46px rgba(255, 129, 62, 0.16), 0 6px 20px rgba(15, 12, 8, 0.06);
+}
+
+html.white-theme .network-core .core-icon {
+  background: linear-gradient(135deg, #ff813e, #ff9c67);
+  color: #ffffff;
+}
+
+html.white-theme .network-core span {
+  color: #0a0a0a;
+}
+
+html.white-theme .network-core small {
+  color: #b84a0b;
+}
+
+html.white-theme .network-node {
+  background: #ffffff;
+  border: 1px solid #ece6da;
+  box-shadow: 0 12px 28px -8px rgba(15, 12, 8, 0.12);
+}
+
+html.white-theme .network-node i {
+  color: #ff813e;
+}
+
+html.white-theme .network-node span {
+  color: #0a0a0a;
+}
+
+html.white-theme .network-service-icon {
+  background: #fdf6e8;
+  border: 1px solid rgba(255, 129, 62, 0.28);
+  color: #ff813e;
+}
+
+html.white-theme .network-service-card > p,
+html.white-theme .network-service-card li {
+  color: #525252;
+}
+
+html.white-theme .network-service-card li i {
+  color: #ff813e;
+}
+
+/* Network Workers Photo Cards (keep white text legible over dark overlay) */
+html.white-theme .network-workers .section-head h2 span,
+html.white-theme .network-workers-heading h2 span {
+  color: #b84a0b;
+}
+
+html.white-theme .network-workers-heading h2 {
+  color: #0a0a0a;
+}
+
+html.white-theme .network-workers-heading > p:last-child {
+  color: #525252;
+}
+
+html.white-theme .worker-card {
+  background: #101216;
+  border: 1px solid #ece6da;
+  border-radius: var(--radius-md);
+  box-shadow: 0 14px 32px -14px rgba(15, 12, 8, 0.22);
+}
+
+html.white-theme .worker-card:hover {
+  border-color: #ff813e;
+}
+
+html.white-theme .worker-card::after {
+  background: linear-gradient(
+    to top,
+    rgba(8, 9, 11, 0.94),
+    rgba(8, 9, 11, 0.22) 65%,
+    transparent
+  );
+}
+
+html.white-theme .worker-overlay > span {
+  background: rgba(10, 10, 10, 0.72);
+  border-color: rgba(255, 129, 62, 0.6);
+  color: #ff9c67;
+}
+
+html.white-theme .worker-overlay strong {
+  color: #ffffff !important;
+}
+
+html.white-theme .worker-overlay small {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Network Process */
+html.white-theme .network-process-grid > div {
+  border-top: 1px solid #ece6da;
+}
+
+html.white-theme .network-process-grid span {
+  color: #b84a0b;
+}
+
+html.white-theme .network-process-grid i {
+  color: #ff813e;
+}
+
+html.white-theme .network-process-grid p {
+  color: #525252;
+}
+
+/* ============================================================
+   404 Page
+============================================================ */
+html.white-theme .error-code {
+  background: linear-gradient(135deg, #b84a0b 0%, #ff813e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html.white-theme .error-title {
+  color: #0a0a0a;
+}
+
+html.white-theme .error-desc {
+  color: #525252;
+}
+
+/* ============================================================
+   Mobile Bottom Dock (Light Mode Frosted White Pill + #ff813e) & Sheet
+============================================================ */
+@media (max-width: 1024px) {
+  html.white-theme .mobile-dock-inner {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(255, 129, 62, 0.32);
+    box-shadow:
+      0 12px 32px -6px rgba(15, 12, 8, 0.14),
+      0 4px 12px rgba(255, 129, 62, 0.08),
+      inset 0 1px 0 #ffffff;
+  }
+
+  html.white-theme .mobile-dock-icon,
+  html.white-theme .mobile-dock-label {
+    color: #525252;
+  }
+
+  html.white-theme .mobile-dock-item:hover .mobile-dock-icon,
+  html.white-theme .mobile-dock-item[aria-expanded="true"] .mobile-dock-icon {
+    background: #fdf6e8;
+    color: #b84a0b;
+  }
+
+  html.white-theme .mobile-dock-item:hover .mobile-dock-label,
+  html.white-theme .mobile-dock-item[aria-expanded="true"] .mobile-dock-label {
+    color: #0a0a0a;
+  }
+
+  html.white-theme .mobile-dock-item.active .mobile-dock-icon {
+    background: linear-gradient(135deg, #ff813e 0%, #d95611 100%);
+    background-color: #ff813e;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(255, 129, 62, 0.42);
+  }
+
+  html.white-theme .mobile-dock-item.active .mobile-dock-label {
+    color: #b84a0b;
+  }
+
+  html.white-theme .mobile-sheet-backdrop {
+    background: rgba(10, 10, 10, 0.42);
+  }
+
+  html.white-theme .mobile-sheet {
+    background: #ffffff;
+    border-top: 1px solid rgba(255, 129, 62, 0.45);
+    border-left: 1px solid #ece6da;
+    border-right: 1px solid #ece6da;
+  }
+
+  html.white-theme .mobile-sheet.open {
+    box-shadow: 0 -20px 50px rgba(10, 10, 10, 0.18);
+  }
+
+  html.white-theme .mobile-sheet-handle {
+    background: #d4d4d4;
+  }
+
+  html.white-theme .mobile-sheet-header {
+    border-bottom: 1px solid #ece6da;
+  }
+
+  html.white-theme .mobile-sheet-title {
+    color: #0a0a0a;
+  }
+
+  html.white-theme .mobile-sheet-close {
+    background: #faf8f4;
+    border: 1px solid #ece6da;
+    color: #0a0a0a;
+  }
+
+  html.white-theme .mobile-sheet-group {
+    background: #faf8f4;
+    border: 1px solid #ece6da;
+  }
+
+  html.white-theme .mobile-sheet-item {
+    color: #525252;
+    border-bottom: 1px solid #ece6da;
+  }
+
+  html.white-theme .mobile-sheet-item:hover,
+  html.white-theme .mobile-sheet-item:active {
+    background: #fdf6e8;
+    color: #0a0a0a;
+  }
+
+  html.white-theme .mobile-sheet-icon {
+    background: #ffffff;
+    border: 1px solid #ece6da;
+    color: #525252;
+  }
+
+  html.white-theme .mobile-sheet-arrow {
+    color: #737373;
+  }
+
+  html.white-theme .mobile-sheet-item.active {
+    color: #b84a0b;
+    background: #fdf6e8;
+  }
+
+  html.white-theme .mobile-sheet-item.active .mobile-sheet-icon {
+    background: #ff813e;
+    border-color: #ff813e;
+    color: #ffffff;
+  }
+
+  html.white-theme .mobile-sheet-item.active .mobile-sheet-arrow {
+    color: #b84a0b;
+  }
+
+  html.white-theme .mobile-sheet-cta {
+    background: linear-gradient(135deg, #ff813e 0%, #d95611 100%) !important;
+    border: 1px solid #d95611 !important;
+    color: #ffffff !important;
+    box-shadow: 0 10px 24px -8px rgba(255, 129, 62, 0.5) !important;
+  }
+}
+
+/* ============================================================
+   WhatsApp Tooltip & Top Mascot / Railway Scrollbar Contrast
+============================================================ */
+html.white-theme .whatsapp-tooltip {
+  background: #ffffff;
+  border: 1px solid #ece6da;
+  box-shadow: 0 12px 30px -10px rgba(10, 10, 10, 0.16);
+}
+
+html.white-theme .whatsapp-tooltip strong {
+  color: #0a0a0a;
+}
+
+html.white-theme .whatsapp-tooltip span {
+  color: #525252;
+}
+
+html.white-theme #mascot-trail .base {
+  stroke: rgba(184, 74, 11, 0.24);
+}
+
+html.white-theme .rbs-track {
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 11px,
+      rgba(255, 255, 255, 0.45) 11px,
+      rgba(15, 23, 42, 0.35) 13px,
+      transparent 15px
+    ),
+    linear-gradient(90deg, #94a3b8 0%, #64748b 50%, #334155 100%);
+  box-shadow: 0 0 0 1px rgba(10, 10, 10, 0.08);
+}
+
+html.white-theme .rbs-steam {
+  fill: #cbd5e1;
+  stroke: #94a3b8;
+  stroke-width: 0.35;
+}
+
+/* ============================================================
+   Dark Slate Footer (#16171c + top-right warm orange glow)
+============================================================ */
+html.white-theme .site-footer {
+  background:
+    radial-gradient(540px 320px at 94% 0%, rgba(255, 129, 62, 0.16), transparent 68%),
+    #16171c;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #d1d5db;
+}
+
+html.white-theme .site-footer .logo-text {
+  color: #ffffff;
+}
+
+html.white-theme .site-footer .logo-mark-img {
+  filter: drop-shadow(0 0 10px rgba(255, 129, 62, 0.3));
+}
+
+html.white-theme .footer-brand p {
+  color: #b4b9c4;
+}
+
+html.white-theme .footer-col h4 {
+  color: #ff813e;
+}
+
+html.white-theme .footer-col a,
+html.white-theme .footer-col span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: #c5cad3;
+  padding: 6px 0;
+}
+
+html.white-theme .footer-col a:hover {
+  color: #ff9c67;
+}
+
+html.white-theme .footer-col a i,
+html.white-theme .footer-col span i {
+  color: #ff813e;
+}
+
+html.white-theme .socials a {
+  color: #c5cad3;
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+html.white-theme .socials a:hover {
+  color: #ff813e;
+  border-color: #ff813e;
+  background: rgba(255, 129, 62, 0.1);
+}
+
+html.white-theme .footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html.white-theme .footer-bottom p {
+  color: #9ca3af;
+}

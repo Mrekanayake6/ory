@@ -1,0 +1,2403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>ORYTINGO — Software Solutions</title>
+
+
+    <meta name="description"
+        content="ORYTINGO provides custom software solutions, web applications, mobile apps, e-commerce platforms and business systems designed around your business needs.">
+    <link rel="canonical" href="https://orytingo.lk/software.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://orytingo.lk/software.html">
+    <meta property="og:title" content="ORYTINGO — Software Solutions | Custom Web & Mobile Apps">
+    <meta property="og:description"
+        content="Custom software development, business systems, web & mobile applications engineered for modern businesses.">
+    <meta property="og:image" content="https://orytingo.lk/logo-full.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ORYTINGO — Software Solutions">
+    <meta name="twitter:description" content="Custom software, web applications and mobile platforms by ORYTINGO.">
+    <meta name="twitter:image" content="https://orytingo.lk/logo-full.png">
+
+    <script>
+        (() => {
+            let stored = null;
+            try {
+                stored = localStorage.getItem("orytingo_theme");
+            } catch (e) {}
+            const systemDark =
+                typeof window.matchMedia === "function" &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches;
+            const isDark = stored === "dark" || (stored !== "light" && systemDark);
+            if (!isDark) {
+                document.documentElement.classList.add("white-theme");
+            }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- MAIN ORYTINGO CSS -->
+    <link rel="stylesheet" href="new.css?v=4.9">
+
+    <!-- SOFTWARE PAGE CSS -->
+    <link rel="stylesheet" href="software.css?v=2.0">
+    <link rel="stylesheet" href="white-theme.css?v=1.0">
+    <link rel="icon" type="image/x-icon" href="favicon.ico?v=4">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=4">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=4">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
+    <link rel="manifest" href="site.webmanifest?v=4">
+    <meta name="theme-color" content="#ffffff">
+
+</head>
+
+<body>
+
+
+    <!-- =====================================================
+         BACKGROUND
+    ====================================================== -->
+
+    <div class="bg-field" aria-hidden="true">
+
+        <div class="glow glow-blue"></div>
+
+        <div class="glow glow-violet"></div>
+
+        <div class="grid-overlay"></div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <header class="nav-bar" id="navBar">
+
+        <div class="nav-inner">
+
+
+            <a href="index.html" class="logo">
+
+                <img src="logo-light.webp" data-light-src="logo-light.webp" data-dark-src="logo.webp" alt="ORYTINGO"
+                    class="logo-mark-img" width="42" height="24" decoding="async">
+
+                <span class="logo-text">
+                    ORYTINGO
+                </span>
+
+            </a>
+
+
+
+            <nav class="nav-links">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="software.html" class="active">
+                    Software
+                </a>
+
+                <a href="index.html#networking">
+                    Networking
+                </a>
+
+                <a href="index.html#about">
+                    About
+                </a>
+
+                <a href="index.html#services">
+                    Services
+                </a>
+
+                <a href="#contact">
+                    Contact
+                </a>
+
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="ink-trigger" id="themeToggle" aria-label="Switch to dark mode"
+                    aria-pressed="false" title="Switch to dark mode">
+                    <svg class="ink-trigger-svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        aria-hidden="true">
+                        <path class="ink-drop-path"
+                            d="M12 2.75C12 2.75 6 10.1 6 14.35C6 17.66 8.69 20.35 12 20.35C15.31 20.35 18 17.66 18 14.35C18 10.1 12 2.75 12 2.75Z" />
+                    </svg>
+                </button>
+
+                <div class="nav-greeting" id="navGreeting" aria-live="polite">
+                    <svg class="nav-greeting-icon" width="13" height="13" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path
+                            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
+                        </path>
+                    </svg>
+                    <span class="nav-greeting-text" id="navGreetingText">GOOD DAY</span>
+                </div>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <nav class="mobile-dock" id="mobileDock" aria-label="Mobile Navigation">
+        <div class="mobile-dock-inner">
+            <a href="index.html" class="mobile-dock-item" data-dock="home" aria-label="Home">
+                <span class="mobile-dock-icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span>
+                <span class="mobile-dock-label">Home</span>
+            </a>
+            <a href="software.html" class="mobile-dock-item" data-dock="software" aria-label="Software">
+                <span class="mobile-dock-icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span>
+                <span class="mobile-dock-label">Software</span>
+            </a>
+            <a href="network.html" class="mobile-dock-item" data-dock="network" aria-label="Network">
+                <span class="mobile-dock-icon"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></span>
+                <span class="mobile-dock-label">Network</span>
+            </a>
+            <a href="index.html#services" class="mobile-dock-item" data-dock="service" aria-label="Services">
+                <span class="mobile-dock-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
+                <span class="mobile-dock-label">Services</span>
+            </a>
+            <button type="button" class="mobile-dock-item" id="mobileDockMore" data-dock="more"
+                aria-label="More navigation items" aria-haspopup="dialog" aria-expanded="false">
+                <span class="mobile-dock-icon"><i class="fa-solid fa-bars" aria-hidden="true"></i></span>
+                <span class="mobile-dock-label">More</span>
+            </button>
+        </div>
+    </nav>
+
+
+    <div class="mobile-sheet-backdrop" id="mobileSheetBackdrop" aria-hidden="true"></div>
+    <div class="mobile-sheet" id="mobileSheet" role="dialog" aria-modal="true" aria-labelledby="mobileSheetTitle">
+        <div class="mobile-sheet-handle" aria-hidden="true"></div>
+        <div class="mobile-sheet-header">
+            <h3 class="mobile-sheet-title" id="mobileSheetTitle">Navigation</h3>
+            <button type="button" class="mobile-sheet-close" id="mobileSheetClose" aria-label="Close menu">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-sheet-body">
+            <div class="mobile-sheet-group">
+                <a href="index.html" class="mobile-sheet-item" data-nav="home">
+                    <span class="mobile-sheet-icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span>
+                    <span class="mobile-sheet-label">Home</span>
+                    <span class="mobile-sheet-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+                </a>
+                <a href="software.html" class="mobile-sheet-item" data-nav="software">
+                    <span class="mobile-sheet-icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span>
+                    <span class="mobile-sheet-label">Software Solutions</span>
+                    <span class="mobile-sheet-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+                </a>
+                <a href="network.html" class="mobile-sheet-item" data-nav="network">
+                    <span class="mobile-sheet-icon"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></span>
+                    <span class="mobile-sheet-label">Network Infrastructure</span>
+                    <span class="mobile-sheet-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+                </a>
+                <a href="index.html#services" class="mobile-sheet-item" data-nav="service">
+                    <span class="mobile-sheet-icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
+                    <span class="mobile-sheet-label">Our Services</span>
+                    <span class="mobile-sheet-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+                </a>
+                <a href="index.html#about" class="mobile-sheet-item" data-nav="about">
+                    <span class="mobile-sheet-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
+                    <span class="mobile-sheet-label">About OryTingo</span>
+                    <span class="mobile-sheet-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+                </a>
+                <a href="#contact" class="mobile-sheet-item" data-nav="contact">
+                    <span class="mobile-sheet-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+                    <span class="mobile-sheet-label">Contact Us</span>
+                    <span class="mobile-sheet-arrow" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+                </a>
+            </div>
+
+            <a href="#contact" class="mobile-sheet-cta">
+                <span>Start a Project</span>
+            </a>
+        </div>
+    </div>
+
+
+
+    <main>
+
+
+        <!-- =====================================================
+             SOFTWARE HERO
+        ====================================================== -->
+
+        <section class="software-hero">
+
+            <div class="section-inner software-hero-inner">
+
+
+                <div class="software-hero-copy">
+
+
+                    <p class="hero-kicker">
+
+                        <i class="fa-solid fa-code"></i>
+
+                        Software Solutions
+
+                    </p>
+
+
+
+                    <h1>
+
+                        Software that
+                        <span>moves your business forward.</span>
+
+                    </h1>
+
+
+
+                    <p class="software-hero-desc">
+
+                        From business systems and web applications
+                        to mobile apps and e-commerce platforms,
+                        ORYTINGO builds modern software designed
+                        around your real business requirements.
+
+                    </p>
+
+
+
+                    <div class="software-hero-actions">
+
+
+                        <a href="#services" class="btn btn-violet">
+
+                            <i class="fa-solid fa-arrow-down"></i>
+
+                            Explore Services
+
+                        </a>
+
+
+
+                        <a href="#contact" class="btn btn-ghost">
+
+                            Start a Project
+
+                        </a>
+
+                    </div>
+
+
+
+                    <div class="software-mini-stats">
+
+
+                        <div>
+
+                            <strong>120+</strong>
+
+                            <span>
+                                Systems delivered
+                            </span>
+
+                        </div>
+
+
+
+                        <div>
+
+                            <strong>100%</strong>
+
+                            <span>
+                                Custom solutions
+                            </span>
+
+                        </div>
+
+
+
+                        <div>
+
+                            <strong>24/7</strong>
+
+                            <span>
+                                Support ready
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SOFTWARE VISUAL -->
+
+                <div class="software-visual">
+
+
+                    <div class="code-orbit orbit-one"></div>
+
+                    <div class="code-orbit orbit-two"></div>
+
+
+
+                    <div class="software-core">
+
+                        <div class="core-icon">
+
+                            <i class="fa-solid fa-code"></i>
+
+                        </div>
+
+                        <span>
+                            ORYTINGO
+                        </span>
+
+                        <small>
+                            SOFTWARE CORE
+                        </small>
+
+                    </div>
+
+
+
+                    <div class="software-node software-node-1">
+
+                        <i class="fa-solid fa-globe"></i>
+
+                        <span>
+                            Web
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="software-node software-node-2">
+
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+
+                        <span>
+                            Mobile
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="software-node software-node-3">
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                        <span>
+                            E-Commerce
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="software-node software-node-4">
+
+                        <i class="fa-solid fa-database"></i>
+
+                        <span>
+                            Database
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="software-node software-node-5">
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                        <span>
+                            Business
+                        </span>
+
+                    </div>
+
+                    <div class="software-node software-node-8">
+
+                        <i class="fa-solid fa-cloud"></i>
+
+                        <span>
+                            Cloud
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             INTRO
+        ====================================================== -->
+
+        <section class="software-intro">
+
+            <div class="section-inner">
+
+                <div class="software-intro-grid">
+
+
+                    <div>
+
+                        <p class="eyebrow-violet">
+                            BUILT AROUND YOUR BUSINESS
+                        </p>
+
+                        <h2>
+
+                            Software should solve
+                            problems, not create them.
+
+                        </h2>
+
+                    </div>
+
+
+
+                    <div>
+
+                        <p>
+
+                            Every business has different workflows,
+                            customers and challenges. That's why we
+                            don't force your business into a
+                            pre-built system.
+
+                        </p>
+
+
+                        <p>
+
+                            ORYTINGO designs and develops software
+                            around your requirements — creating
+                            scalable digital products that are
+                            practical, secure and easy to use.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             SERVICES
+        ====================================================== -->
+
+        <section class="software-services" id="services">
+
+            <div class="section-inner">
+
+
+                <div class="section-head">
+
+                    <p class="eyebrow-orange">
+                        WHAT WE BUILD
+                    </p>
+
+                    <h2>
+                        Complete software solutions
+                    </h2>
+
+                    <p>
+
+                        From your first idea to a complete
+                        production system, we build technology
+                        around your goals.
+
+                    </p>
+
+                </div>
+
+
+
+
+                <div class="software-service-grid">
+
+
+                    <!-- 01 -->
+
+                    <article class="software-service-card">
+
+                        <div class="software-service-icon">
+
+                            <i class="fa-solid fa-laptop-code"></i>
+
+                        </div>
+
+                        <span class="service-number">
+                            01
+                        </span>
+
+                        <h3>
+                            Custom Software
+                        </h3>
+
+                        <p>
+
+                            Tailored software systems built
+                            specifically for your business
+                            processes and operational needs.
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Business Management Systems
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Custom Dashboards
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Workflow Automation
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                API Integration
+                            </li>
+
+                        </ul>
+
+                    </article>
+
+
+
+                    <!-- 02 -->
+
+                    <article class="software-service-card">
+
+                        <div class="software-service-icon">
+
+                            <i class="fa-solid fa-globe"></i>
+
+                        </div>
+
+                        <span class="service-number">
+                            02
+                        </span>
+
+                        <h3>
+                            Web Development
+                        </h3>
+
+                        <p>
+
+                            Modern responsive websites and
+                            web applications designed to deliver
+                            strong digital experiences.
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Business Websites
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Web Applications
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Admin Dashboards
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                API Development
+                            </li>
+
+                        </ul>
+
+                    </article>
+
+
+
+                    <!-- 03 -->
+
+                    <article class="software-service-card">
+
+                        <div class="software-service-icon">
+
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+
+                        </div>
+
+                        <span class="service-number">
+                            03
+                        </span>
+
+                        <h3>
+                            Mobile Applications
+                        </h3>
+
+                        <p>
+
+                            Mobile applications designed
+                            for Android and iOS users with
+                            smooth and intuitive experiences.
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Android Applications
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                iOS Applications
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Cross-Platform Apps
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Backend Integration
+                            </li>
+
+                        </ul>
+
+                    </article>
+
+
+
+                    <!-- 04 -->
+
+                    <article class="software-service-card">
+
+                        <div class="software-service-icon">
+
+                            <i class="fa-solid fa-cart-shopping"></i>
+
+                        </div>
+
+                        <span class="service-number">
+                            04
+                        </span>
+
+                        <h3>
+                            E-Commerce
+                        </h3>
+
+                        <p>
+
+                            Powerful online stores that help
+                            businesses manage products,
+                            customers and orders efficiently.
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Online Stores
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Product Management
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Payment Integration
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Order Management
+                            </li>
+
+                        </ul>
+
+                    </article>
+
+
+
+                    <!-- 05 -->
+
+                    <article class="software-service-card">
+
+                        <div class="software-service-icon">
+
+                            <i class="fa-solid fa-pen-ruler"></i>
+
+                        </div>
+
+                        <span class="service-number">
+                            05
+                        </span>
+
+                        <h3>
+                            UI / UX Design
+                        </h3>
+
+                        <p>
+
+                            Clean and intuitive interfaces
+                            designed to make your products
+                            easier and more enjoyable to use.
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                User Interface Design
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                User Experience
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Wireframes & Prototypes
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Design Systems
+                            </li>
+
+                        </ul>
+
+                    </article>
+
+
+
+                    <!-- 06 -->
+
+                    <article class="software-service-card">
+
+                        <div class="software-service-icon">
+
+                            <i class="fa-solid fa-chart-pie"></i>
+
+                        </div>
+
+                        <span class="service-number">
+                            06
+                        </span>
+
+                        <h3>
+                            Business Systems
+                        </h3>
+
+                        <p>
+
+                            Digital systems that simplify
+                            operations, improve visibility
+                            and help teams work smarter.
+
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                POS Systems
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Inventory Systems
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                CRM Solutions
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Reporting Systems
+                            </li>
+
+                        </ul>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="business-automation">
+
+            <div class="section-inner">
+
+                <div class="section-head">
+
+                    <p class="eyebrow-orange">Industries We Build For</p>
+
+                    <h2>
+                        Software for
+                        real businesses.
+                    </h2>
+
+                    <p>
+                        Practical digital systems designed around the way
+                        modern businesses actually operate.
+                    </p>
+                </div>
+
+                <div class="industry-marquee">
+
+                    <div class="industry-track">
+
+                        <!-- 01 Retail -->
+                        <article class="industry-card">
+                            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d" alt="Retail and POS">
+                            <div class="industry-overlay"></div>
+
+                            <div class="industry-content">
+                                <span class="industry-number">01</span>
+                                <h3>Retail & POS</h3>
+                                <p>
+                                    POS, inventory and sales management systems
+                                    for growing retail businesses.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- 02 Salon -->
+                        <article class="industry-card">
+                            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035"
+                                alt="Salons and beauty">
+                            <div class="industry-overlay"></div>
+
+                            <div class="industry-content">
+                                <span class="industry-number">02</span>
+                                <h3>Salons & Beauty</h3>
+                                <p>
+                                    Booking, customer management and business
+                                    automation solutions.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- 03 Restaurant -->
+                        <article class="industry-card">
+                            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4" alt="Restaurants">
+                            <div class="industry-overlay"></div>
+
+                            <div class="industry-content">
+                                <span class="industry-number">03</span>
+                                <h3>Restaurants</h3>
+                                <p>
+                                    Digital ordering, POS and operational systems
+                                    for modern restaurants.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- 04 Business -->
+                        <article class="industry-card">
+                            <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2"
+                                alt="Business services">
+                            <div class="industry-overlay"></div>
+
+                            <div class="industry-content">
+                                <span class="industry-number">04</span>
+                                <h3>Business Services</h3>
+                                <p>
+                                    Custom platforms that simplify everyday
+                                    business workflows.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- 05 Logistics -->
+                        <article class="industry-card">
+                            <img src="https://images.pexels.com/photos/38195854/pexels-photo-38195854.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                                alt="Warehouse logistics">
+                            <div class="industry-overlay"></div>
+
+                            <div class="industry-content">
+                                <span class="industry-number">05</span>
+                                <h3>Logistics</h3>
+                                <p>
+                                    Track operations, manage resources and improve
+                                    workflow visibility.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- 06 Education -->
+                        <article class="industry-card">
+                            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644" alt="Education">
+                            <div class="industry-overlay"></div>
+
+                            <div class="industry-content">
+                                <span class="industry-number">06</span>
+                                <h3>Education</h3>
+                                <p>
+                                    Digital platforms for institutes, courses
+                                    and student management.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- 07 Hospitality -->
+                        <article class="industry-card">
+                            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945"
+                                alt="Hotels and hospitality">
+                            <div class="industry-overlay"></div>
+
+                            <div class="industry-content">
+                                <span class="industry-number">07</span>
+                                <h3>Hotels & Hospitality</h3>
+                                <p>
+                                    Booking, guest management and operational
+                                    solutions.
+                                </p>
+                            </div>
+                        </article>
+
+                        <!-- 08 Construction -->
+                        <article class="industry-card">
+                            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e" alt="Construction">
+                            <div class="industry-overlay"></div>
+
+                            <div class="industry-content">
+                                <span class="industry-number">08</span>
+                                <h3>Construction</h3>
+                                <p>
+                                    Project, workforce and resource management
+                                    systems.
+                                </p>
+                            </div>
+                        </article>
+
+
+                        <!-- =========================
+                     DUPLICATE FOR LOOP
+                ========================== -->
+
+                        <article class="industry-card">
+                            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d" alt="">
+                            <div class="industry-overlay"></div>
+                            <div class="industry-content">
+                                <span class="industry-number">01</span>
+                                <h3>Retail & POS</h3>
+                                <p>POS, inventory and sales management systems for growing retail businesses.</p>
+                            </div>
+                        </article>
+
+                        <article class="industry-card">
+                            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035" alt="">
+                            <div class="industry-overlay"></div>
+                            <div class="industry-content">
+                                <span class="industry-number">02</span>
+                                <h3>Salons & Beauty</h3>
+                                <p>Booking, customer management and business automation solutions.</p>
+                            </div>
+                        </article>
+
+                        <article class="industry-card">
+                            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4" alt="">
+                            <div class="industry-overlay"></div>
+                            <div class="industry-content">
+                                <span class="industry-number">03</span>
+                                <h3>Restaurants</h3>
+                                <p>Digital ordering, POS and operational systems for modern restaurants.</p>
+                            </div>
+                        </article>
+
+                        <article class="industry-card">
+                            <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2" alt="">
+                            <div class="industry-overlay"></div>
+                            <div class="industry-content">
+                                <span class="industry-number">04</span>
+                                <h3>Business Services</h3>
+                                <p>Custom platforms that simplify everyday business workflows.</p>
+                            </div>
+                        </article>
+
+                        <article class="industry-card">
+                            <img src="https://images.pexels.com/photos/38195854/pexels-photo-38195854.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                                alt="Warehouse logistics">
+                            <div class="industry-overlay"></div>
+                            <div class="industry-content">
+                                <span class="industry-number">05</span>
+                                <h3>Education</h3>
+                                <p>Digital platforms for institutes, courses and student management.</p>
+                            </div>
+                        </article>
+
+                        <article class="industry-card">
+                            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644" alt="">
+                            <div class="industry-overlay"></div>
+                            <div class="industry-content">
+                                <span class="industry-number">06</span>
+                                <h3>Education</h3>
+                                <p>Digital platforms for institutes, courses and student management.</p>
+                            </div>
+                        </article>
+
+                        <article class="industry-card">
+                            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945" alt="">
+                            <div class="industry-overlay"></div>
+                            <div class="industry-content">
+                                <span class="industry-number">07</span>
+                                <h3>Hotels & Hospitality</h3>
+                                <p>Booking, guest management and operational solutions.</p>
+                            </div>
+                        </article>
+
+                        <article class="industry-card">
+                            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e" alt="">
+                            <div class="industry-overlay"></div>
+                            <div class="industry-content">
+                                <span class="industry-number">08</span>
+                                <h3>Construction</h3>
+                                <p>Project, workforce and resource management systems.</p>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="software-projects">
+
+            <div class="section-inner">
+
+                <div class="section-head">
+
+                    <p class="eyebrow-orange">
+                        OUR PROJECTS
+                    </p>
+
+                    <h2>
+                        Software we've built
+                    </h2>
+
+                    <p>
+                        Explore some of the websites and software solutions
+                        we've designed and developed.
+                    </p>
+
+                </div>
+
+
+                <div class="project-grid">
+
+
+                    <!-- PROJECT 01 -->
+                    <article class="project-card">
+
+                        <div class="project-image">
+                            <img src="atuwa.jpg" alt="Atuwa website" loading="lazy" width="1200" height="567"
+                                decoding="async">
+
+                            <span class="project-category">
+                                E-COMMERCE
+                            </span>
+                        </div>
+
+                        <div class="project-content">
+
+                            <div class="project-title-row">
+                                <h3>Atuwa</h3>
+
+                                <span class="project-number">
+                                    01
+                                </span>
+                            </div>
+
+                            <p>
+                                A modern e-commerce platform for Sri Lankan
+                                traditional grains, rice, flour and chili products.
+                            </p>
+
+                            <div class="project-tech">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>PHP</span>
+                                <span>MySQL</span>
+                            </div>
+
+                            <div class="project-actions">
+
+                                <a href="https://atuwa-ui.vercel.app/" target="_blank" rel="noopener noreferrer"
+                                    class="project-btn project-btn-primary">
+
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    Live Demo
+
+                                </a>
+
+                                <a href="#contact" class="project-btn project-btn-secondary">
+
+                                    View Project
+                                    <i class="fa-solid fa-arrow-right"></i>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- PROJECT 02 -->
+                    <article class="project-card">
+
+                        <div class="project-image">
+
+                            <img src="podijob.jpg" alt="PodiJOB platform" loading="lazy" width="1200" height="576"
+                                decoding="async">
+
+                            <span class="project-category">
+                                JOB PLATFORM
+                            </span>
+
+                        </div>
+
+                        <div class="project-content">
+
+                            <div class="project-title-row">
+                                <h3>PodiJOB</h3>
+
+                                <span class="project-number">
+                                    02
+                                </span>
+                            </div>
+
+                            <p>
+                                A Sri Lankan skilled-worker platform connecting
+                                customers with local workers and service providers.
+                            </p>
+
+                            <div class="project-tech">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                                <span>PHP</span>
+                            </div>
+
+                            <div class="project-actions">
+
+                                <a href="https://wa.me/94713872042?text=Hi%20OryTingo%2C%20I'm%20interested%20in%20the%20PodiJOB%20platform."
+                                    target="_blank" rel="noopener noreferrer" class="project-btn project-btn-primary">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    Request Demo
+                                </a>
+
+                                <a href="#contact" class="project-btn project-btn-secondary">
+
+                                    View Project
+                                    <i class="fa-solid fa-arrow-right"></i>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- PROJECT 03 -->
+                    <article class="project-card">
+
+                        <div class="project-image">
+
+                            <img src="assets/projects/kara-live.jpg" alt="KaraLive application" loading="lazy"
+                                width="900" height="500" decoding="async">
+
+                            <span class="project-category">
+                                WEB APPLICATION
+                            </span>
+
+                        </div>
+
+                        <div class="project-content">
+
+                            <div class="project-title-row">
+                                <h3>KaraLive</h3>
+
+                                <span class="project-number">
+                                    03
+                                </span>
+                            </div>
+
+                            <p>
+                                A social karaoke and live-streaming web application
+                                inspired by modern social platforms.
+                            </p>
+
+                            <div class="project-tech">
+                                <span>Next.js</span>
+                                <span>React</span>
+                                <span>TypeScript</span>
+                            </div>
+
+                            <div class="project-actions">
+
+                                <a href="https://social-ten-sand.vercel.app/" target="_blank" rel="noopener noreferrer"
+                                    class="project-btn project-btn-primary">
+
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    Live Demo
+
+                                </a>
+
+                                <a href="#contact" class="project-btn project-btn-secondary">
+
+                                    View Project
+                                    <i class="fa-solid fa-arrow-right"></i>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- PROJECT 04 -->
+                    <article class="project-card">
+
+                        <div class="project-image">
+
+                            <img src="assets/projects/orytingo.jpg" alt="ORYTINGO software website" loading="lazy"
+                                width="900" height="500" decoding="async">
+
+                            <span class="project-category">
+                                BUSINESS WEBSITE
+                            </span>
+
+                        </div>
+
+                        <div class="project-content">
+
+                            <div class="project-title-row">
+                                <h3>ORYTINGO</h3>
+
+                                <span class="project-number">
+                                    04
+                                </span>
+                            </div>
+
+                            <p>
+                                A modern software and networking company website
+                                focused on digital solutions and infrastructure.
+                            </p>
+
+                            <div class="project-tech">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                            </div>
+
+                            <div class="project-actions">
+
+                                <a href="#" target="_blank" rel="noopener noreferrer"
+                                    class="project-btn project-btn-primary">
+
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    Live Demo
+
+                                </a>
+
+                                <a href="#contact" class="project-btn project-btn-secondary">
+
+                                    View Project
+                                    <i class="fa-solid fa-arrow-right"></i>
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+
+                <div class="projects-bottom">
+
+                    <p>
+                        Have a project in mind?
+                    </p>
+
+                    <a href="#contact" class="btn btn-violet">
+                        Start a Project
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================================
+             TECHNOLOGY
+        ====================================================== -->
+
+        <section class="software-tech">
+
+            <div class="section-inner">
+
+
+                <div class="section-head">
+
+                    <p class="eyebrow-orange">
+                        TECHNOLOGY
+                    </p>
+
+                    <h2>
+                        Built with modern technology
+                    </h2>
+
+                    <p>
+
+                        We choose the right technology
+                        based on the project — not the trend.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="software-tech-grid">
+
+
+                    <div><i class="fa-brands fa-js"></i><span>JavaScript</span></div>
+                    <div><i class="fa-brands fa-react"></i><span>React</span></div>
+                    <div><i class="fa-solid fa-code"></i><span>Next.js</span></div>
+                    <div><i class="fa-brands fa-node-js"></i><span>Node.js</span></div>
+                    <div><i class="fa-brands fa-php"></i><span>PHP</span></div>
+                    <div><i class="fa-brands fa-laravel"></i><span>Laravel</span></div>
+                    <div><i class="fa-solid fa-database"></i><span>MySQL</span></div>
+                    <div><i class="fa-solid fa-fire"></i><span>Firebase</span></div>
+                    <div><i class="fa-brands fa-java"></i><span>Java</span></div>
+                    <div><i class="fa-brands fa-python"></i><span>Python</span></div>
+                    <div><i class="fa-brands fa-android"></i><span>Android</span></div>
+                    <div><i class="fa-solid fa-mobile-screen-button"></i><span>Mobile Development</span></div>
+                    <div><i class="fa-brands fa-git-alt"></i><span>Git</span></div>
+                    <div><i class="fa-brands fa-github"></i><span>GitHub</span></div>
+                    <div><i class="fa-brands fa-wordpress"></i><span>WordPress</span></div>
+                    <div><i class="fa-solid fa-network-wired"></i><span>Networking</span></div>
+                    <div><i class="fa-solid fa-server"></i><span>Servers</span></div>
+                    <div><i class="fa-solid fa-shield-halved"></i><span>Cyber Security</span></div>
+                    <div><i class="fa-solid fa-cloud"></i><span>Cloud Computing</span></div>
+                    <div><i class="fa-brands fa-bootstrap"></i><span>Bootstrap</span></div>
+                    <div><i class="fa-solid fa-code"></i><span>TypeScript</span></div>
+                    <div><i class="fa-brands fa-docker"></i><span>Docker</span></div>
+                    <div><i class="fa-brands fa-linux"></i><span>Linux</span></div>
+                    <div><i class="fa-brands fa-windows"></i><span>Windows Server</span></div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             PACKAGES
+        ====================================================== -->
+
+        <section class="software-packages">
+
+            <div class="section-inner">
+
+
+                <div class="section-head">
+
+                    <p class="eyebrow-orange">
+                        SOFTWARE PACKAGES
+                    </p>
+
+                    <h2>
+                        A solution for every stage
+                    </h2>
+
+                    <p>
+
+                        Choose a starting point or let us
+                        build a completely custom solution.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="package-grid">
+
+
+                    <!-- STARTER -->
+
+                    <article class="package-card">
+
+
+                        <div class="package-top">
+
+                            <span>
+                                STARTER
+                            </span>
+
+                            <i class="fa-solid fa-rocket"></i>
+
+                        </div>
+
+
+
+                        <h3>
+                            Digital Starter
+                        </h3>
+
+
+
+                        <p>
+
+                            For individuals and small businesses
+                            looking to establish a strong digital
+                            presence.
+
+                        </p>
+
+
+
+                        <div class="package-price">
+
+                            <small>
+                                Starting from
+                            </small>
+
+                            <strong>
+                                Request Quote
+                            </strong>
+
+                        </div>
+
+
+
+                        <ul>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Responsive Website
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Modern UI Design
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Contact Integration
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Basic Support
+                            </li>
+
+                        </ul>
+
+
+
+                        <a href="#contact" class="btn btn-ghost">
+
+                            Request Quote
+
+                        </a>
+
+                    </article>
+
+
+
+                    <!-- BUSINESS -->
+
+                    <article class="package-card featured">
+
+
+                        <div class="popular-badge">
+                            MOST POPULAR
+                        </div>
+
+
+
+                        <div class="package-top">
+
+                            <span>
+                                BUSINESS
+                            </span>
+
+                            <i class="fa-solid fa-building"></i>
+
+                        </div>
+
+
+
+                        <h3>
+                            Business Solution
+                        </h3>
+
+
+
+                        <p>
+
+                            For businesses that need custom
+                            software to improve daily operations
+                            and customer experience.
+
+                        </p>
+
+
+
+                        <div class="package-price">
+
+                            <small>
+                                Starting from
+                            </small>
+
+                            <strong>
+                                Request Quote
+                            </strong>
+
+                        </div>
+
+
+
+                        <ul>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Custom Web Application
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Database Integration
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Admin Dashboard
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                API Integration
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Ongoing Support
+                            </li>
+
+                        </ul>
+
+
+
+                        <a href="#contact" class="btn btn-violet">
+
+                            Start a Project
+
+                        </a>
+
+                    </article>
+
+
+
+                    <!-- ADVANCED -->
+
+                    <article class="package-card">
+
+
+                        <div class="package-top">
+
+                            <span>
+                                ADVANCED
+                            </span>
+
+                            <i class="fa-solid fa-layer-group"></i>
+
+                        </div>
+
+
+
+                        <h3>
+                            Enterprise Platform
+                        </h3>
+
+
+
+                        <p>
+
+                            For complex projects requiring
+                            scalable architecture, integrations
+                            and advanced functionality.
+
+                        </p>
+
+
+
+                        <div class="package-price">
+
+                            <small>
+                                Pricing
+                            </small>
+
+                            <strong>
+                                Custom Quote
+                            </strong>
+
+                        </div>
+
+
+
+                        <ul>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Advanced Architecture
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Multiple Integrations
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Cloud Infrastructure
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Security & Scalability
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-check"></i>
+                                Priority Support
+                            </li>
+
+                        </ul>
+
+
+
+                        <a href="#contact" class="btn btn-ghost">
+
+                            Talk to Us
+
+                        </a>
+
+                    </article>
+
+
+                </div>
+
+
+
+                <p class="pricing-note">
+
+                    * Final pricing depends on project scope,
+                    features, integrations, technology and
+                    development requirements.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+
+
+
+
+
+
+        <!-- =====================================================
+             PROCESS
+        ====================================================== -->
+
+        <section class="software-process">
+
+            <div class="section-inner">
+
+
+                <div class="section-head">
+
+                    <p class="eyebrow-orange">
+                        OUR PROCESS
+                    </p>
+
+                    <h2>
+                        From idea to working software
+                    </h2>
+
+                </div>
+
+
+
+                <div class="software-process-grid">
+
+
+                    <div>
+
+                        <span>
+                            01
+                        </span>
+
+                        <i class="fa-solid fa-comments"></i>
+
+                        <h3>
+                            Discover
+                        </h3>
+
+                        <p>
+
+                            Understand your goals,
+                            users, requirements and
+                            business challenges.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <div>
+
+                        <span>
+                            02
+                        </span>
+
+                        <i class="fa-solid fa-pen-ruler"></i>
+
+                        <h3>
+                            Plan
+                        </h3>
+
+                        <p>
+
+                            Define features, architecture,
+                            technology and project scope.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <div>
+
+                        <span>
+                            03
+                        </span>
+
+                        <i class="fa-solid fa-code"></i>
+
+                        <h3>
+                            Develop
+                        </h3>
+
+                        <p>
+
+                            Build the software using
+                            modern development practices.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <div>
+
+                        <span>
+                            04
+                        </span>
+
+                        <i class="fa-solid fa-flask"></i>
+
+                        <h3>
+                            Test
+                        </h3>
+
+                        <p>
+
+                            Test functionality, performance,
+                            usability and security.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <div>
+
+                        <span>
+                            05
+                        </span>
+
+                        <i class="fa-solid fa-rocket"></i>
+
+                        <h3>
+                            Launch
+                        </h3>
+
+                        <p>
+
+                            Deploy your software and continue
+                            supporting it as your business grows.
+
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+
+
+        <!-- =====================================================
+             WHY ORYTINGO
+        ====================================================== -->
+
+        <section class="software-why">
+
+            <div class="section-inner">
+
+
+                <div class="section-head">
+
+                    <p class="eyebrow-orange">
+                        WHY ORYTINGO
+                    </p>
+
+                    <h2>
+
+                        More than code.
+                        We build for impact.
+
+                    </h2>
+
+                </div>
+
+
+
+                <div class="software-benefits">
+
+
+                    <div class="benefit-card">
+
+                        <i class="fa-solid fa-lightbulb"></i>
+
+                        <h3>
+                            Business First
+                        </h3>
+
+                        <p>
+
+                            We focus on understanding your
+                            business problem before choosing
+                            the technology.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <div class="benefit-card">
+
+                        <i class="fa-solid fa-code"></i>
+
+                        <h3>
+                            Modern Technology
+                        </h3>
+
+                        <p>
+
+                            We use modern development practices
+                            to build maintainable and scalable
+                            software.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <div class="benefit-card">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <h3>
+                            Security Focused
+                        </h3>
+
+                        <p>
+
+                            Security is considered throughout
+                            development, infrastructure and
+                            deployment.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <div class="benefit-card">
+
+                        <i class="fa-solid fa-arrow-up-right-dots"></i>
+
+                        <h3>
+                            Built to Scale
+                        </h3>
+
+                        <p>
+
+                            Your software is designed with
+                            future growth and new requirements
+                            in mind.
+
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================================
+             CTA
+        ====================================================== -->
+
+        <section class="cta software-cta" id="contact">
+
+            <div class="cta-inner">
+
+
+                <p class="eyebrow-violet">
+                    HAVE AN IDEA?
+                </p>
+
+
+                <h2>
+                    Let's build something useful.
+                </h2>
+
+
+                <p>
+
+                    Tell us what you're trying to build.
+                    We'll help turn the idea into a practical
+                    digital solution.
+
+                </p>
+
+
+
+                <div class="cta-actions">
+
+
+                    <a href="mailto:orytingons@gmail.com" class="btn btn-primary">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        Start a Project
+
+                    </a>
+
+
+
+                    <a href="index.html" class="btn btn-ghost">
+
+                        Back to ORYTINGO
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="site-footer">
+
+        <div class="section-inner footer-inner">
+
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">
+
+                    <img src="logo.webp" alt="ORYTINGO" class="logo-mark-img" width="38" height="22" decoding="async">
+
+                    <span class="logo-text">
+                        ORYTINGO
+                    </span>
+
+                </a>
+
+
+                <p>
+
+                    Software solutions and networking
+                    infrastructure, built by one team.
+
+                </p>
+
+
+                <div class="socials">
+
+                    <a href="https://www.facebook.com/OryTingo" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="https://www.instagram.com/orytingo/" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="X">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="footer-col">
+
+                <h4>
+                    Quick Links
+                </h4>
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="index.html#about">
+                    About
+                </a>
+
+                <a href="index.html#services">
+                    Services
+                </a>
+
+                <a href="#contact">
+                    Contact
+                </a>
+
+            </div>
+
+
+
+            <div class="footer-col">
+
+                <h4>
+                    Software
+                </h4>
+
+                <a href="#services">
+                    Custom Software
+                </a>
+
+                <a href="#services">
+                    Web Development
+                </a>
+
+                <a href="#services">
+                    Mobile Applications
+                </a>
+
+                <a href="#services">
+                    E-Commerce
+                </a>
+
+            </div>
+
+
+
+            <div class="footer-col">
+
+                <h4>
+                    Solutions
+                </h4>
+
+                <a href="#services">
+                    UI / UX Design
+                </a>
+
+                <a href="#services">
+                    Business Systems
+                </a>
+
+                <a href="#services">
+                    API Development
+                </a>
+
+                <a href="#contact">
+                    Start a Project
+                </a>
+
+            </div>
+
+
+
+            <div class="footer-col">
+
+                <h4>
+                    Contact
+                </h4>
+
+                <a href="mailto:orytingons@gmail.com">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    orytingons@gmail.com
+
+                </a>
+
+                <a href="tel:+94713872042">
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    +94 (071) 387-2042
+
+                </a>
+
+                <span><i class="fa-solid fa-location-dot"></i> Remote &amp; on-site</span>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="footer-bottom">
+
+            <p>
+
+                &copy;
+
+                <span id="year"></span>
+
+                ORYTINGO. All rights reserved.
+
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/94713872042?text=Hi%20OryTingo%2C%20I%20need%20help%20with%20your%20services."
+        class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Need Help? Chat With Us">
+        <span class="whatsapp-tooltip">
+            <strong>Need Help?</strong>
+            <span>Chat With Us</span>
+        </span>
+
+        <span class="whatsapp-icon">
+            <i class="fa-brands fa-whatsapp"></i>
+        </span>
+    </a>
+
+    <!-- ============================================================
+       [NEW ANIMATION / අලුතින් එක් කළ කොටස]
+       Top-edge Robot Mascot Scroll Animation Element
+       (පිටුව scroll කරද්දී උඩින් දුවන Robot Mascot Animation එක)
+       ============================================================ -->
+    <div id="mascot" aria-hidden="true">
+        <svg id="mascot-trail" xmlns="http://www.w3.org/2000/svg">
+            <path class="base" id="m-base" />
+            <path class="glow" id="m-glow" />
+        </svg>
+        <div id="robot">
+            <div class="tilt">
+                <div class="flip">
+                    <svg viewBox="0 0 80 90" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#5a616c" />
+                                <stop offset=".45" stop-color="#2c3139" />
+                                <stop offset="1" stop-color="#171a1f" />
+                            </linearGradient>
+                            <linearGradient id="eyeg" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#ffd0a0" />
+                                <stop offset="1" stop-color="#ff7a1a" />
+                            </linearGradient>
+                            <radialGradient id="coreg">
+                                <stop offset="0" stop-color="#fff2e0" />
+                                <stop offset=".5" stop-color="#ff8a2a" />
+                                <stop offset="1" stop-color="#ff7a1a" stop-opacity="0" />
+                            </radialGradient>
+                        </defs>
+                        <ellipse cx="40" cy="86" rx="16" ry="2.4" fill="#000" opacity=".28" />
+                        <g class="px thigh l">
+                            <rect x="31.5" y="65" width="5" height="10" rx="2.5" fill="url(#metal)" stroke="#3b4048"
+                                stroke-width=".6" />
+                            <g class="px shin l">
+                                <rect x="31.5" y="73" width="5" height="9" rx="2.5" fill="#20242a" />
+                                <rect x="29.5" y="80" width="10" height="4.5" rx="2.2" fill="#ff7a1a" />
+                            </g>
+                        </g>
+                        <g class="px thigh r">
+                            <rect x="43.5" y="65" width="5" height="10" rx="2.5" fill="url(#metal)" stroke="#3b4048"
+                                stroke-width=".6" />
+                            <g class="px shin r">
+                                <rect x="43.5" y="73" width="5" height="9" rx="2.5" fill="#20242a" />
+                                <rect x="41.5" y="80" width="10" height="4.5" rx="2.2" fill="#ff7a1a" />
+                            </g>
+                        </g>
+                        <g class="px breath">
+                            <g class="px arm l">
+                                <rect x="23" y="49" width="5" height="14" rx="2.5" fill="#20242a" stroke="#3b4048"
+                                    stroke-width=".6" />
+                                <circle cx="25.5" cy="63" r="2.4" fill="#ff7a1a" />
+                            </g>
+                            <rect x="27" y="46" width="26" height="21" rx="8" fill="url(#metal)" stroke="#3b4048"
+                                stroke-width=".8" />
+                            <path d="M31 62h18" stroke="#ff7a1a" stroke-width="1" stroke-linecap="round" opacity=".7" />
+                            <circle class="core" cx="40" cy="55" r="7" fill="url(#coreg)" />
+                            <circle cx="40" cy="55" r="2.6" fill="#fff1de" />
+                            <g class="px arm r">
+                                <rect x="52" y="49" width="5" height="14" rx="2.5" fill="#20242a" stroke="#3b4048"
+                                    stroke-width=".6" />
+                                <circle cx="54.5" cy="63" r="2.4" fill="#ff7a1a" />
+                            </g>
+                            <rect x="35" y="42" width="10" height="5" rx="2" fill="#1b1e23" />
+                            <path d="M40 15V8" stroke="#6b727d" stroke-width="1.6" stroke-linecap="round" />
+                            <circle class="bulb" cx="40" cy="6" r="3.2" fill="#ff8a2a" />
+                            <rect x="14" y="25" width="6" height="11" rx="3" fill="#ff7a1a" />
+                            <rect x="60" y="25" width="6" height="11" rx="3" fill="#ff7a1a" />
+                            <rect x="19" y="14" width="42" height="31" rx="13" fill="url(#metal)" stroke="#434952"
+                                stroke-width=".9" />
+                            <path d="M27 17.5h26" stroke="#fff" stroke-opacity=".28" stroke-width="1.4"
+                                stroke-linecap="round" />
+                            <rect x="24.5" y="21" width="31" height="19" rx="9.5" fill="#080a0d" stroke="#ff7a1a"
+                                stroke-opacity=".5" stroke-width=".8" />
+                            <rect class="eye" x="30" y="25" width="7" height="10" rx="3.5" fill="url(#eyeg)" />
+                            <rect class="eye r" x="43" y="25" width="7" height="10" rx="3.5" fill="url(#eyeg)" />
+                            <path d="M37 37.6q3 2 6 0" stroke="#ff9a4a" stroke-width="1.2" fill="none"
+                                stroke-linecap="round" />
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="theme.js?v=1.0" defer></script>
+    <script type="module" src="theme-ink.js?v=1.0"></script>
+    <script src="script.js?v=5.0" defer></script>
+
+</body>
+
+</html>
