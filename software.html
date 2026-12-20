@@ -28,10 +28,9 @@
             try {
                 stored = localStorage.getItem("orytingo_theme");
             } catch (e) {}
-            const systemDark =
-                typeof window.matchMedia === "function" &&
-                window.matchMedia("(prefers-color-scheme: dark)").matches;
-            const isDark = stored === "dark" || (stored !== "light" && systemDark);
+            const hour = new Date().getHours();
+            const timeDark = hour >= 18 || hour < 6;
+            const isDark = stored === "dark" || (stored !== "light" && timeDark);
             if (!isDark) {
                 document.documentElement.classList.add("white-theme");
             }
@@ -132,15 +131,6 @@
             </nav>
 
             <div class="nav-actions">
-                <button type="button" class="ink-trigger" id="themeToggle" aria-label="Switch to dark mode"
-                    aria-pressed="false" title="Switch to dark mode">
-                    <svg class="ink-trigger-svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                        aria-hidden="true">
-                        <path class="ink-drop-path"
-                            d="M12 2.75C12 2.75 6 10.1 6 14.35C6 17.66 8.69 20.35 12 20.35C15.31 20.35 18 17.66 18 14.35C18 10.1 12 2.75 12 2.75Z" />
-                    </svg>
-                </button>
-
                 <div class="nav-greeting" id="navGreeting" aria-live="polite">
                     <svg class="nav-greeting-icon" width="13" height="13" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"
@@ -2393,6 +2383,58 @@
             </div>
         </div>
     </div>
+
+    <button type="button" class="ink-trigger ink-trigger--puddle" id="themeToggle" aria-label="Switch to dark mode"
+        aria-pressed="false" title="Switch to dark mode">
+        <span class="ink-glass-lens" aria-hidden="true"></span>
+        <svg class="ink-trigger-svg" width="64" height="64" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <defs>
+                <filter id="otInkHaloBlur" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="2.6" />
+                </filter>
+                <filter id="otInkGlossBlur" x="-25%" y="-25%" width="150%" height="150%">
+                    <feGaussianBlur stdDeviation="0.85" />
+                </filter>
+                <radialGradient id="otInkHaloGrad" cx="46%" cy="42%" r="58%">
+                    <stop class="ink-halo-a" offset="0%" stop-color="currentColor" stop-opacity="0.22" />
+                    <stop class="ink-halo-b" offset="68%" stop-color="currentColor" stop-opacity="0.1" />
+                    <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="otInkCoreGrad" cx="38%" cy="35%" r="64%" fx="34%" fy="30%">
+                    <stop class="ink-stop-hi" offset="0%" stop-color="#1d222b" stop-opacity="0.16" />
+                    <stop class="ink-stop-mid" offset="56%" stop-color="#0b0e14" stop-opacity="0.34" />
+                    <stop class="ink-stop-edge" offset="88%" stop-color="#05070b" stop-opacity="0.68" />
+                    <stop class="ink-stop-rim" offset="100%" stop-color="#3f4654" stop-opacity="0.82" />
+                </radialGradient>
+                <linearGradient id="otInkRimGrad" x1="12%" y1="8%" x2="88%" y2="92%">
+                    <stop class="ink-rim-hi" offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+                    <stop class="ink-rim-mid" offset="45%" stop-color="#8b94a5" stop-opacity="0.45" />
+                    <stop class="ink-rim-low" offset="100%" stop-color="#ffffff" stop-opacity="0.72" />
+                </linearGradient>
+                <radialGradient id="otInkCausticGrad" cx="50%" cy="50%" r="50%">
+                    <stop class="ink-caustic-a" offset="0%" stop-color="#ffffff" stop-opacity="0.52" />
+                    <stop class="ink-caustic-b" offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="otInkGlossGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop class="ink-gloss-a" offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                    <stop class="ink-gloss-b" offset="55%" stop-color="#ffffff" stop-opacity="0.44" />
+                    <stop class="ink-gloss-c" offset="100%" stop-color="#ffffff" stop-opacity="0.06" />
+                </linearGradient>
+            </defs>
+            <path class="ink-puddle-halo" fill="url(#otInkHaloGrad)" filter="url(#otInkHaloBlur)"
+                d="M 52 14 C 66 13, 79 25, 81 39 C 86 52, 81 71, 67 80 C 52 87, 30 85, 21 71 C 13 58, 22 44, 29 33 C 33 21, 41 15, 52 14 Z" />
+            <path class="ink-puddle-core" fill="url(#otInkCoreGrad)"
+                d="M 50 20 C 62 19, 73 29, 75 42 C 79 54, 75 69, 63 76 C 50 82, 33 80, 25 68 C 19 57, 26 46, 33 36 C 36 26, 43 21, 50 20 Z" />
+            <path class="ink-puddle-caustic" fill="url(#otInkCausticGrad)"
+                d="M 53 56 C 60 56, 67 60, 66 66 C 64 72, 54 74, 47 70 C 42 66, 46 57, 53 56 Z" />
+            <path class="ink-puddle-rim" fill="none" stroke="url(#otInkRimGrad)" stroke-width="1.85"
+                d="M 50 20 C 62 19, 73 29, 75 42 C 79 54, 75 69, 63 76 C 50 82, 33 80, 25 68 C 19 57, 26 46, 33 36 C 36 26, 43 21, 50 20 Z" />
+            <path class="ink-puddle-sheen ink-puddle-sheen-a" stroke="url(#otInkGlossGrad)" stroke-width="2.6"
+                stroke-linecap="round" fill="none" filter="url(#otInkGlossBlur)" d="M 38 26 C 31 33, 27 44, 26 54" />
+            <path class="ink-puddle-sheen ink-puddle-sheen-b" stroke="url(#otInkGlossGrad)" stroke-width="2.0"
+                stroke-linecap="round" fill="none" filter="url(#otInkGlossBlur)" d="M 33 67 C 41 74, 52 77, 61 73" />
+        </svg>
+    </button>
 
     <script src="theme.js?v=1.0" defer></script>
     <script type="module" src="theme-ink.js?v=1.0"></script>

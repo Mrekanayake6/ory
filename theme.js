@@ -30,10 +30,8 @@
     if (stored === "dark" || stored === "light") {
       return stored;
     }
-    const systemDark =
-      typeof window.matchMedia === "function" &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches;
-    return systemDark ? "dark" : "light";
+    const hour = new Date().getHours();
+    return hour >= 18 || hour < 6 ? "dark" : "light";
   };
 
   const isDarkMode = () => !root.classList.contains(LIGHT_CLASS);

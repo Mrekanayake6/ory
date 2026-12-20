@@ -199,20 +199,91 @@ html.white-theme .nav-greeting-text {
   color: #ffffff;
 }
 
-/* Ink-Drop Theme Trigger in Light Mode (outline teardrop; Dark Mode fills #FF813E) */
+/* Transparent Smoked Liquid Glass Water Droplet in Light Mode */
 html.white-theme .ink-trigger {
-  color: var(--text);
+  color: #0a0a0a;
 }
 
-html.white-theme .ink-trigger:hover {
-  background: rgba(10, 10, 10, 0.05);
-  color: var(--orange);
+html.white-theme .ink-glass-lens {
+  background: rgba(16, 20, 28, 0.035);
+  backdrop-filter: blur(5px) saturate(215%) contrast(1.08) brightness(1.04);
+  -webkit-backdrop-filter: blur(5px) saturate(215%) contrast(1.08) brightness(1.04);
 }
 
-html.white-theme .ink-drop-path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.75;
+html.white-theme .ink-trigger-svg {
+  filter: drop-shadow(0 8px 14px rgba(10, 10, 10, 0.16));
+}
+
+html.white-theme .ink-halo-a {
+  stop-opacity: 0.12;
+}
+
+html.white-theme .ink-halo-b {
+  stop-opacity: 0.04;
+}
+
+html.white-theme .ink-stop-hi {
+  stop-color: #1f242d;
+  stop-opacity: 0.03;
+}
+
+html.white-theme .ink-stop-mid {
+  stop-color: #0b0e14;
+  stop-opacity: 0.12;
+}
+
+html.white-theme .ink-stop-edge {
+  stop-color: #040508;
+  stop-opacity: 0.36;
+}
+
+html.white-theme .ink-stop-rim {
+  stop-color: #2f3643;
+  stop-opacity: 0.58;
+}
+
+html.white-theme .ink-puddle-rim {
+  stroke-width: 1.45;
+}
+
+html.white-theme .ink-rim-hi {
+  stop-color: #ffffff;
+  stop-opacity: 0.94;
+}
+
+html.white-theme .ink-rim-mid {
+  stop-color: #4f5766;
+  stop-opacity: 0.32;
+}
+
+html.white-theme .ink-rim-low {
+  stop-color: #ffffff;
+  stop-opacity: 0.72;
+}
+
+html.white-theme .ink-caustic-a {
+  stop-color: #ffffff;
+  stop-opacity: 0.44;
+}
+
+html.white-theme .ink-caustic-b {
+  stop-color: #ffffff;
+  stop-opacity: 0;
+}
+
+html.white-theme .ink-gloss-a {
+  stop-color: #ffffff;
+  stop-opacity: 0.96;
+}
+
+html.white-theme .ink-gloss-b {
+  stop-color: #ffffff;
+  stop-opacity: 0.4;
+}
+
+html.white-theme .ink-gloss-c {
+  stop-color: #ffffff;
+  stop-opacity: 0.04;
 }
 
 /* Legacy mobile menu fallback */

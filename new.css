@@ -5203,7 +5203,7 @@ html.is-webkit-safari .orytingo-char-span {
 }
 
 /* ============================================================
-   View Transitions API & Minimal Ink-Drop Trigger
+   View Transitions API & Bottom-Center Living Ink-Drop Trigger
 ============================================================ */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -5236,35 +5236,38 @@ html.is-webkit-safari .orytingo-char-span {
 }
 
 .ink-trigger {
-  position: relative;
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 9975;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 68px;
+  height: 68px;
   padding: 0;
   border-radius: 999px;
   background: transparent;
-  border: 1px solid transparent;
-  color: var(--orange);
+  border: 0;
+  color: #f5f5f5;
   cursor: pointer;
-  flex-shrink: 0;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   transition:
-    transform 0.2s var(--ease),
-    background-color 0.2s var(--ease),
-    color 0.2s var(--ease);
+    transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.24s var(--ease),
+    bottom 0.24s var(--ease);
 }
 
 .ink-trigger:hover {
-  background: rgba(255, 129, 62, 0.1);
-  transform: translateY(-1px) scale(1.06);
+  transform: translateX(-50%) translateY(-3px) scale(1.1);
 }
 
 .ink-trigger:active {
-  transform: scale(0.95);
+  transform: translateX(-50%) scale(0.9, 1.06);
 }
 
 .ink-trigger[aria-busy="true"] {
@@ -5273,29 +5276,132 @@ html.is-webkit-safari .orytingo-char-span {
 
 .ink-trigger:focus-visible {
   outline: 2px solid var(--orange);
-  outline-offset: 2px;
+  outline-offset: 4px;
+}
+
+.ink-glass-lens {
+  position: absolute;
+  inset: 2px;
+  background: rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(5px) saturate(215%) brightness(1.22);
+  -webkit-backdrop-filter: blur(5px) saturate(215%) brightness(1.22);
+  clip-path: polygon(
+    50% 20%, 62% 19%, 73% 29%, 75% 42%, 79% 54%, 75% 69%,
+    63% 76%, 50% 82%, 33% 80%, 25% 68%, 19% 57%, 26% 46%,
+    33% 36%, 36% 26%, 43% 21%
+  );
+  pointer-events: none;
+  z-index: 1;
 }
 
 .ink-trigger-svg {
+  position: relative;
+  z-index: 2;
   display: block;
-  width: 16px;
-  height: 16px;
+  width: 64px;
+  height: 64px;
+  overflow: visible;
   pointer-events: none;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.42));
 }
 
-.ink-drop-path {
-  fill: var(--orange);
-  stroke: var(--orange);
-  stroke-width: 1.5;
-  stroke-linejoin: round;
-  transition:
-    fill 0.2s var(--ease),
-    stroke 0.2s var(--ease);
+/* Night Mode ultra-clear Liquid Glass water droplet with #FF813E rim refraction */
+.ink-halo-a {
+  stop-opacity: 0.12;
+}
+
+.ink-halo-b {
+  stop-opacity: 0.04;
+}
+
+.ink-stop-hi {
+  stop-color: #ffffff;
+  stop-opacity: 0.03;
+}
+
+.ink-stop-mid {
+  stop-color: #f4eee4;
+  stop-opacity: 0.11;
+}
+
+.ink-stop-edge {
+  stop-color: #e4dccf;
+  stop-opacity: 0.3;
+}
+
+.ink-stop-rim {
+  stop-color: #ff9c67;
+  stop-opacity: 0.66;
+}
+
+.ink-puddle-rim {
+  stroke-width: 1.45;
+}
+
+.ink-rim-hi {
+  stop-color: #ffffff;
+  stop-opacity: 0.96;
+}
+
+.ink-rim-mid {
+  stop-color: #ff9c67;
+  stop-opacity: 0.34;
+}
+
+.ink-rim-low {
+  stop-color: #ffffff;
+  stop-opacity: 0.72;
+}
+
+.ink-caustic-a {
+  stop-color: #ff9c67;
+  stop-opacity: 0.36;
+}
+
+.ink-caustic-b {
+  stop-color: #ffffff;
+  stop-opacity: 0;
+}
+
+.ink-gloss-a {
+  stop-color: #ffffff;
+  stop-opacity: 0.96;
+}
+
+.ink-gloss-b {
+  stop-color: #ff9c67;
+  stop-opacity: 0.44;
+}
+
+.ink-gloss-c {
+  stop-color: #ffffff;
+  stop-opacity: 0.04;
+}
+
+body.mobile-sheet-open .ink-trigger {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) scale(0.84);
 }
 
 @media (max-width: 1024px) {
   .nav-bar {
     padding-top: max(12px, env(safe-area-inset-top, 0px));
+  }
+
+  .ink-trigger {
+    width: 58px;
+    height: 58px;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .ink-trigger-svg {
+    width: 54px;
+    height: 54px;
+  }
+
+  body:has(.mobile-dock) .ink-trigger {
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -5311,7 +5417,21 @@ html.is-webkit-safari .orytingo-char-span {
   }
 }
 
-@media (max-width: 359px) {
+@media (max-width: 360px) {
+  .ink-trigger {
+    width: 52px;
+    height: 52px;
+  }
+
+  .ink-trigger-svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  body:has(.mobile-dock) .ink-trigger {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+
   .nav-greeting {
     padding: 4px 7px;
     font-size: 0.64rem;

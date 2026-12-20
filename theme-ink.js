@@ -1,17 +1,22 @@
 /* ============================================================
-   ORYTINGO — Ink-Drop View Transition Module
-   Animates ::view-transition-new(root) with organic harmonic polygons
-   centered on the navbar trigger button.
+   ORYTINGO — Liquid Glass Ink-Drop View Transition Module
+   Renders a refractive Liquid Glass droplet at bottom-center with
+   live morphing optics and launches ::view-transition-new(root) on toggle.
 ============================================================ */
 
-const DURATION_MS = 1300;
+const DURATION_MS = 1400;
 const FRAME_COUNT = 48;
 const POINT_COUNT = 80;
-const INITIAL_RADIUS_PX = 6;
-const AMP_EARLY = 0.26;
-const AMP_LATE = 0.1;
+const INITIAL_RADIUS_PX = 9;
+const AMP_EARLY = 0.36;
+const AMP_LATE = 0.14;
+
+const PUDDLE_POINTS = 36;
+const CAUSTIC_POINTS = 14;
+const IDLE_FRAME_MS = 16;
 
 let isAnimating = false;
+let idleRafId = 0;
 
 const easeOutFluid = (t) => 1 - Math.pow(1 - t, 2.75);
 
@@ -43,8 +48,8 @@ const resolveOriginAndBounds = (triggerEl) => {
   const vw = Math.max(window.innerWidth || 0, root.clientWidth || 0, (vv && vv.width) || 0, 320);
   const vh = Math.max(window.innerHeight || 0, root.clientHeight || 0, (vv && vv.height) || 0, 480);
 
-  let cx = vw - 36;
-  let cy = 30;
+  let cx = vw / 2;
+  let cy = vh - 54;
 
   if (triggerEl && typeof triggerEl.getBoundingClientRect === "function") {
     const rect = triggerEl.getBoundingClientRect();
@@ -63,8 +68,8 @@ const resolveOriginAndBounds = (triggerEl) => {
 };
 
 export function buildInkKeyframes(cx, cy, farthestCornerDistance) {
-  const minSafeEndRadius = (farthestCornerDistance * 1.18) / 0.9;
-  const endRadius = Math.max(minSafeEndRadius, (farthestCornerDistance * 1.2) / 0.9);
+  const minSafeEndRadius = (farthestCornerDistance * 1.18) / (1 - AMP_LATE);
+  const endRadius = Math.max(minSafeEndRadius, (farthestCornerDistance * 1.22) / (1 - AMP_LATE));
 
   const seed3 = Math.random() * Math.PI * 2;
   const seed5 = Math.random() * Math.PI * 2;
@@ -89,9 +94,9 @@ export function buildInkKeyframes(cx, cy, farthestCornerDistance) {
     const R = INITIAL_RADIUS_PX + (endRadius - INITIAL_RADIUS_PX) * eased;
     const amp = AMP_EARLY - (AMP_EARLY - AMP_LATE) * eased;
 
-    const phase3 = seed3 + t * 3.1;
-    const phase5 = seed5 - t * 4.2;
-    const phase9 = seed9 + t * 5.6;
+    const phase3 = seed3 + t * 4.4;
+    const phase5 = seed5 - t * 5.8;
+    const phase9 = seed9 + t * 7.2;
 
     const points = new Array(POINT_COUNT);
     for (let p = 0; p < POINT_COUNT; p++) {
@@ -112,6 +117,195 @@ export function buildInkKeyframes(cx, cy, farthestCornerDistance) {
 
   return keyframes;
 }
+
+const catmullRomClosed = (pts) => {
+  const n = pts.length;
+  let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n];
+    const p1 = pts[i];
+    const p2 = pts[(i + 1) % n];
+    const p3 = pts[(i + 2) % n];
+
+    const c1x = p1.x + (p2.x - p0.x) / 6;
+    const c1y = p1.y + (p2.y - p0.y) / 6;
+    const c2x = p2.x - (p3.x - p1.x) / 6;
+    const c2y = p2.y - (p3.y - p1.y) / 6;
+
+    d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+  }
+  return `${d} Z`;
+};
+
+const toPercentPolygon = (pts) =>
+  `polygon(${pts.map((pt) => `${pt.x.toFixed(1)}% ${pt.y.toFixed(1)}%`).join(", ")})`;
+
+const openHighlightPath = (pts, indices, cx, cy, pullFactor) => {
+  const mapped = indices.map((idx) => {
+    const pt = pts[(idx % pts.length + pts.length) % pts.length];
+    return {
+      x: pt.x + (cx - pt.x) * pullFactor,
+      y: pt.y + (cy - pt.y) * pullFactor
+    };
+  });
+  let d = `M ${mapped[0].x.toFixed(1)} ${mapped[0].y.toFixed(1)}`;
+  for (let i = 1; i < mapped.length; i++) {
+    const prev = mapped[i - 1];
+    const curr = mapped[i];
+    const midX = ((prev.x + curr.x) / 2).toFixed(1);
+    const midY = ((prev.y + curr.y) / 2).toFixed(1);
+    d += ` Q ${prev.x.toFixed(1)} ${prev.y.toFixed(1)}, ${midX} ${midY}`;
+  }
+  const last = mapped[mapped.length - 1];
+  return `${d} L ${last.x.toFixed(1)} ${last.y.toFixed(1)}`;
+};
+
+const startIdleLiquidLoop = (button) => {
+  if (!button || typeof button.querySelector !== "function") return;
+  if (typeof window.requestAnimationFrame !== "function") return;
+
+  const glassLens = button.querySelector(".ink-glass-lens");
+  const halo = button.querySelector(".ink-puddle-halo");
+  const rim = button.querySelector(".ink-puddle-rim");
+  const core = button.querySelector(".ink-puddle-core");
+  const caustic = button.querySelector(".ink-puddle-caustic");
+  const sheenA = button.querySelector(".ink-puddle-sheen-a");
+  const sheenB = button.querySelector(".ink-puddle-sheen-b");
+
+  if (!core || !halo || !rim) return;
+
+  const lut = new Array(PUDDLE_POINTS);
+  for (let i = 0; i < PUDDLE_POINTS; i++) {
+    const a = (i / PUDDLE_POINTS) * Math.PI * 2;
+    lut[i] = {
+      a,
+      cos: Math.cos(a),
+      sin: Math.sin(a),
+      baseLobe:
+        0.135 * Math.sin(3 * a - 0.65) +
+        0.095 * Math.cos(4 * a + 0.9) +
+        0.065 * Math.sin(2 * a + 0.45)
+    };
+  }
+
+  const causticLut = new Array(CAUSTIC_POINTS);
+  for (let i = 0; i < CAUSTIC_POINTS; i++) {
+    const a = (i / CAUSTIC_POINTS) * Math.PI * 2;
+    causticLut[i] = { a, cos: Math.cos(a), sin: Math.sin(a) };
+  }
+
+  let targetEnergy = 1;
+  let energy = 1;
+  let phaseClock = 0;
+  let lastTimestamp = 0;
+  let lastDraw = 0;
+
+  button.addEventListener("pointerenter", () => {
+    targetEnergy = 1.45;
+  });
+  button.addEventListener("pointerleave", () => {
+    targetEnergy = 1;
+  });
+  button.addEventListener("pointerdown", () => {
+    targetEnergy = 1.75;
+  });
+  button.addEventListener("pointerup", () => {
+    targetEnergy = 1;
+  });
+  button.addEventListener("pointercancel", () => {
+    targetEnergy = 1;
+  });
+
+  const computePoints = (cx, cy, baseR, timeSec, ampScale, phaseOffset, topBleedBoost) => {
+    const pts = new Array(PUDDLE_POINTS);
+    for (let i = 0; i < PUDDLE_POINTS; i++) {
+      const item = lut[i];
+      const a = item.a;
+      const liveWave =
+        (0.128 * Math.sin(3 * a + timeSec * 2.15 + phaseOffset) +
+          0.092 * Math.cos(4 * a - timeSec * 1.65 + phaseOffset * 0.85) +
+          0.066 * Math.sin(5 * a + timeSec * 2.75 - phaseOffset) +
+          0.044 * Math.cos(2 * a + timeSec * 1.35 + phaseOffset * 0.5) +
+          0.026 * Math.sin(7 * a - timeSec * 3.3)) *
+        ampScale;
+      const topStretch = topBleedBoost > 0 ? topBleedBoost * Math.max(0, -item.sin) : 0;
+      const r = baseR * (1 + item.baseLobe * 0.85 + liveWave + topStretch);
+      pts[i] = {
+        x: cx + item.cos * r,
+        y: cy + item.sin * r
+      };
+    }
+    return pts;
+  };
+
+  const buildCausticPts = (timeSec) => {
+    const cx = 54 + 4.4 * Math.cos(timeSec * 1.65);
+    const cy = 60 + 3.4 * Math.sin(timeSec * 1.45);
+    const pts = new Array(CAUSTIC_POINTS);
+    for (let i = 0; i < CAUSTIC_POINTS; i++) {
+      const item = causticLut[i];
+      const rx = 12 * (1 + 0.22 * Math.sin(2 * item.a + timeSec * 2.3));
+      const ry = 7.8 * (1 + 0.24 * Math.cos(3 * item.a - timeSec * 1.85));
+      pts[i] = {
+        x: cx + item.cos * rx,
+        y: cy + item.sin * ry
+      };
+    }
+    return pts;
+  };
+
+  const tick = (now) => {
+    idleRafId = window.requestAnimationFrame(tick);
+
+    if (
+      isAnimating ||
+      (typeof document.visibilityState === "string" && document.visibilityState === "hidden")
+    ) {
+      lastTimestamp = now;
+      return;
+    }
+
+    if (now - lastDraw < IDLE_FRAME_MS) return;
+    const dt = lastTimestamp ? Math.min(0.08, Math.max(0.008, (now - lastTimestamp) * 0.001)) : 0.016;
+    lastTimestamp = now;
+    lastDraw = now;
+
+    energy += (targetEnergy - energy) * 0.14;
+    phaseClock += dt * (1.1 + (energy - 1) * 0.72);
+    const ampScale = 1.0 + (energy - 1) * 0.48;
+
+    const driftX = 50 + 2.2 * Math.sin(phaseClock * 1.35);
+    const driftY = 50.5 + 2.0 * Math.cos(phaseClock * 1.15);
+
+    const corePts = computePoints(driftX, driftY, 27.5, phaseClock, ampScale, 0, 0);
+    const corePath = catmullRomClosed(corePts);
+    const haloPts = computePoints(driftX - 1.5, driftY - 3.0, 32.5, phaseClock * 0.94, ampScale * 1.1, 0.75, 0.18);
+
+    core.setAttribute("d", corePath);
+    rim.setAttribute("d", corePath);
+    halo.setAttribute("d", catmullRomClosed(haloPts));
+
+    if (glassLens && glassLens.style) {
+      glassLens.style.clipPath = toPercentPolygon(corePts);
+      glassLens.style.webkitClipPath = glassLens.style.clipPath;
+    }
+
+    if (caustic) {
+      caustic.setAttribute("d", catmullRomClosed(buildCausticPts(phaseClock)));
+    }
+
+    const pullPulse = 0.22 + 0.04 * Math.sin(phaseClock * 2.1);
+    if (sheenA) {
+      sheenA.setAttribute("d", openHighlightPath(corePts, [17, 19, 21, 24], driftX - 3, driftY - 3, pullPulse));
+    }
+    if (sheenB) {
+      sheenB.setAttribute("d", openHighlightPath(corePts, [6, 9, 12], driftX, driftY, pullPulse));
+    }
+  };
+
+  window.cancelAnimationFrame(idleRafId);
+  idleRafId = window.requestAnimationFrame(tick);
+};
 
 const setButtonBusy = (button, busy) => {
   if (!button) return;
@@ -214,6 +408,7 @@ export function initInkToggle(targetSelector = "#themeToggle") {
   if (button && button.dataset && button.dataset.inkBound !== "true") {
     button.dataset.inkBound = "true";
     button.addEventListener("click", toggleThemeInk);
+    startIdleLiquidLoop(button);
   }
 
   if (window.__orytingoTheme) {
