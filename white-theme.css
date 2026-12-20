@@ -5,6 +5,7 @@
 ============================================================ */
 
 html.white-theme {
+  color-scheme: light;
   --bg: #ffffff;
   --bg-2: #faf8f4;
   --card: #ffffff;

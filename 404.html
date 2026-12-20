@@ -8,14 +8,24 @@
 
   <script>
     (() => {
-      let stored = null;
       try {
-        stored = localStorage.getItem("orytingo_theme");
+        localStorage.removeItem("orytingo_theme");
       } catch (e) {}
       const hour = new Date().getHours();
-      const timeDark = hour >= 18 || hour < 6;
-      const isDark = stored === "dark" || (stored !== "light" && timeDark);
-      if (!isDark) {
+      const timeTheme = hour >= 18 || hour < 6 ? "dark" : "light";
+      let resolvedTheme = timeTheme;
+      try {
+        const raw = sessionStorage.getItem("orytingo_theme_session");
+        if (raw) {
+          const parts = raw.split("|");
+          if ((parts[0] === "dark" || parts[0] === "light") && parts[1] === timeTheme) {
+            resolvedTheme = parts[0];
+          } else {
+            sessionStorage.removeItem("orytingo_theme_session");
+          }
+        }
+      } catch (e) {}
+      if (resolvedTheme !== "dark") {
         document.documentElement.classList.add("white-theme");
       }
     })();
@@ -33,7 +43,7 @@
   <link rel="manifest" href="site.webmanifest?v=4">
   <meta name="theme-color" content="#ffffff">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="new.css">
+  <link rel="stylesheet" href="new.css?v=5.0">
 
   <style>
     .error-hero {
@@ -77,7 +87,7 @@
       flex-wrap: wrap;
     }
   </style>
-  <link rel="stylesheet" href="white-theme.css?v=1.0">
+  <link rel="stylesheet" href="white-theme.css?v=1.1">
 </head>
 
 <body>
@@ -180,8 +190,8 @@
     </svg>
   </button>
 
-  <script src="theme.js?v=1.0" defer></script>
-  <script type="module" src="theme-ink.js?v=1.0"></script>
+  <script src="theme.js?v=2.0" defer></script>
+  <script src="theme-ink.js?v=2.0" defer></script>
 </body>
 </html>
 

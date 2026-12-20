@@ -1,37 +1,80 @@
 /* ============================================================
    ORYTINGO — Core Theme System
-   Reuses existing html.white-theme and Night Mode classes, logos, meta, and persistence.
+   Defaults to visitor device local time (18:00-05:59 Dark, 06:00-17:59 Light).
+   Manual toggles persist only for the active browser/tab session (sessionStorage)
+   and automatically reset to device time on browser close or day/night shift.
 ============================================================ */
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "orytingo_theme";
+  const LEGACY_STORAGE_KEY = "orytingo_theme";
+  const SESSION_KEY = "orytingo_theme_session";
   const LIGHT_CLASS = "white-theme";
+  const CHECK_INTERVAL_MS = 30000;
   const root = document.documentElement;
 
-  const readStoredTheme = () => {
+  const clearLegacyStoredTheme = () => {
     try {
-      return localStorage.getItem(STORAGE_KEY);
-    } catch (e) {
-      return null;
-    }
-  };
-
-  const writeStoredTheme = (theme) => {
-    try {
-      localStorage.setItem(STORAGE_KEY, theme);
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
     } catch (e) {
       /* Ignore storage errors in restricted browsing modes */
     }
   };
 
-  const resolveInitialTheme = () => {
-    const stored = readStoredTheme();
-    if (stored === "dark" || stored === "light") {
-      return stored;
-    }
-    const hour = new Date().getHours();
+  const getTimeBasedTheme = (dateObj) => {
+    const now = dateObj || new Date();
+    const hour = now.getHours();
     return hour >= 18 || hour < 6 ? "dark" : "light";
+  };
+
+  const clearSessionOverride = () => {
+    try {
+      sessionStorage.removeItem(SESSION_KEY);
+    } catch (e) {
+      /* Ignore storage errors in restricted browsing modes */
+    }
+  };
+
+  const readSessionOverride = (currentTimeTheme) => {
+    try {
+      const raw = sessionStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
+
+      const parts = raw.split("|");
+      const overrideTheme = parts[0];
+      const baseTheme = parts[1];
+
+      if (
+        (overrideTheme === "dark" || overrideTheme === "light") &&
+        (baseTheme === "dark" || baseTheme === "light") &&
+        baseTheme === currentTimeTheme
+      ) {
+        return overrideTheme;
+      }
+
+      sessionStorage.removeItem(SESSION_KEY);
+      return null;
+    } catch (e) {
+      return null;
+    }
+  };
+
+  const writeSessionOverride = (theme) => {
+    const timeTheme = getTimeBasedTheme();
+    try {
+      if (theme === timeTheme) {
+        sessionStorage.removeItem(SESSION_KEY);
+      } else {
+        sessionStorage.setItem(SESSION_KEY, `${theme}|${timeTheme}`);
+      }
+    } catch (e) {
+      /* Ignore storage errors in restricted browsing modes */
+    }
+  };
+
+  const resolveCurrentTheme = () => {
+    const timeTheme = getTimeBasedTheme();
+    return readSessionOverride(timeTheme) || timeTheme;
   };
 
   const isDarkMode = () => !root.classList.contains(LIGHT_CLASS);
@@ -63,12 +106,12 @@
     trigger.setAttribute("aria-pressed", isDark ? "true" : "false");
   };
 
-  const applyTheme = (theme, persist = false) => {
+  const applyTheme = (theme, persistSession = false) => {
     const isDark = theme === "dark";
     root.classList.toggle(LIGHT_CLASS, !isDark);
 
-    if (persist) {
-      writeStoredTheme(isDark ? "dark" : "light");
+    if (persistSession) {
+      writeSessionOverride(isDark ? "dark" : "light");
     }
 
     syncThemeMeta(isDark);
@@ -83,14 +126,26 @@
     );
   };
 
+  const syncThemeWithDeviceTime = (forceSync = false) => {
+    const nextTheme = resolveCurrentTheme();
+    const activeTheme = isDarkMode() ? "dark" : "light";
+    if (forceSync || nextTheme !== activeTheme) {
+      applyTheme(nextTheme, false);
+    }
+  };
+
   const initThemeState = () => {
-    applyTheme(resolveInitialTheme(), false);
+    clearLegacyStoredTheme();
+    syncThemeWithDeviceTime(true);
   };
 
   window.__orytingoTheme = {
     getTheme: () => (isDarkMode() ? "dark" : "light"),
+    getTimeBasedTheme,
     isDarkMode,
     applyTheme,
+    syncThemeWithDeviceTime,
+    clearSessionOverride,
     syncTrigger
   };
 
@@ -99,4 +154,22 @@
   } else {
     initThemeState();
   }
+
+  window.addEventListener("pageshow", (event) => {
+    syncThemeWithDeviceTime(Boolean(event && event.persisted));
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+      syncThemeWithDeviceTime(false);
+    }
+  });
+
+  window.addEventListener("focus", () => {
+    syncThemeWithDeviceTime(false);
+  });
+
+  window.setInterval(() => {
+    syncThemeWithDeviceTime(false);
+  }, CHECK_INTERVAL_MS);
 })();

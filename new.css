@@ -2,6 +2,7 @@
    ORYTINGO — design tokens
 ============================================================ */
 :root {
+  color-scheme: dark;
   --bg: #08090b;
   --bg-2: #0e1014;
   --card: #12151b;
