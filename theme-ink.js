@@ -44,11 +44,6 @@
     (window.innerWidth <= 1024 ||
       (typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches));
 
-  const prefersReducedMotion = () =>
-    typeof window !== "undefined" &&
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
   const getCurrentIsDark = () => {
     if (window.__orytingoTheme && typeof window.__orytingoTheme.isDarkMode === "function") {
       return window.__orytingoTheme.isDarkMode();
@@ -369,7 +364,7 @@
   };
 
   const runFallbackInkRipple = (triggerEl, nextTheme) => {
-    if (prefersReducedMotion() || !document.body || typeof document.createElement !== "function") {
+    if (!document.body || typeof document.createElement !== "function") {
       return;
     }
 
@@ -438,9 +433,7 @@
           : document.getElementById("themeToggle");
 
     const nextTheme = getCurrentIsDark() ? "light" : "dark";
-    const useViewTransition =
-      typeof document.startViewTransition === "function" &&
-      !prefersReducedMotion();
+    const useViewTransition = typeof document.startViewTransition === "function";
 
     if (!useViewTransition) {
       applyExistingTheme(nextTheme);
