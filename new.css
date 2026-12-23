@@ -5206,10 +5206,18 @@ html.is-webkit-safari .orytingo-char-span {
 /* ============================================================
    View Transitions API & Bottom-Center Living Ink-Drop Trigger
 ============================================================ */
+::view-transition {
+  pointer-events: none;
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+  overflow: clip;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  will-change: clip-path;
 }
 
 ::view-transition-old(root) {

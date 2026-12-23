@@ -39,6 +39,11 @@
     return isSafariUA || isIOSDevice;
   };
 
+  const isMobileViewport = () =>
+    typeof window !== "undefined" &&
+    (window.innerWidth <= 1024 ||
+      (typeof window.matchMedia === "function" && window.matchMedia("(pointer: coarse)").matches));
+
   const prefersReducedMotion = () =>
     typeof window !== "undefined" &&
     typeof window.matchMedia === "function" &&
@@ -104,29 +109,31 @@
     return { cx, cy, farthestCornerDistance };
   };
 
-  function buildInkKeyframes(cx, cy, farthestCornerDistance) {
-    const minSafeEndRadius = (farthestCornerDistance * 1.18) / (1 - AMP_LATE);
-    const endRadius = Math.max(minSafeEndRadius, (farthestCornerDistance * 1.22) / (1 - AMP_LATE));
+  function buildInkKeyframes(cx, cy, farthestCornerDistance, options) {
+    const pointCount = (options && options.pointCount) || POINT_COUNT;
+    const frameCount = (options && options.frameCount) || FRAME_COUNT;
+    const minSafeEndRadius = (farthestCornerDistance * 1.24) / (1 - AMP_LATE);
+    const endRadius = Math.max(minSafeEndRadius, (farthestCornerDistance * 1.28) / (1 - AMP_LATE));
 
     const seed3 = Math.random() * Math.PI * 2;
     const seed5 = Math.random() * Math.PI * 2;
     const seed9 = Math.random() * Math.PI * 2;
 
-    const angleCos = new Array(POINT_COUNT);
-    const angleSin = new Array(POINT_COUNT);
-    const angles = new Array(POINT_COUNT);
+    const angleCos = new Array(pointCount);
+    const angleSin = new Array(pointCount);
+    const angles = new Array(pointCount);
 
-    for (let p = 0; p < POINT_COUNT; p++) {
-      const theta = (p / POINT_COUNT) * Math.PI * 2;
+    for (let p = 0; p < pointCount; p++) {
+      const theta = (p / pointCount) * Math.PI * 2;
       angles[p] = theta;
       angleCos[p] = Math.cos(theta);
       angleSin[p] = Math.sin(theta);
     }
 
-    const keyframes = new Array(FRAME_COUNT);
+    const keyframes = new Array(frameCount);
 
-    for (let frame = 0; frame < FRAME_COUNT; frame++) {
-      const t = frame / (FRAME_COUNT - 1);
+    for (let frame = 0; frame < frameCount; frame++) {
+      const t = frame / (frameCount - 1);
       const eased = easeOutFluid(t);
       const R = INITIAL_RADIUS_PX + (endRadius - INITIAL_RADIUS_PX) * eased;
       const amp = AMP_EARLY - (AMP_EARLY - AMP_LATE) * eased;
@@ -135,8 +142,8 @@
       const phase5 = seed5 - t * 5.8;
       const phase9 = seed9 + t * 7.2;
 
-      const points = new Array(POINT_COUNT);
-      for (let p = 0; p < POINT_COUNT; p++) {
+      const points = new Array(pointCount);
+      for (let p = 0; p < pointCount; p++) {
         const a = angles[p];
         const noise =
           0.5 * Math.sin(3 * a + phase3) +
@@ -433,7 +440,6 @@
     const nextTheme = getCurrentIsDark() ? "light" : "dark";
     const useViewTransition =
       typeof document.startViewTransition === "function" &&
-      !isSafariOrWebKit() &&
       !prefersReducedMotion();
 
     if (!useViewTransition) {
@@ -457,7 +463,11 @@
 
     try {
       const { cx, cy, farthestCornerDistance } = resolveOriginAndBounds(triggerEl);
-      const keyframes = buildInkKeyframes(cx, cy, farthestCornerDistance);
+      const compactAnim = isMobileViewport() || isSafariOrWebKit();
+      const keyframes = buildInkKeyframes(cx, cy, farthestCornerDistance, {
+        pointCount: compactAnim ? 48 : POINT_COUNT,
+        frameCount: compactAnim ? 36 : FRAME_COUNT
+      });
 
       const vt = document.startViewTransition(() => {
         commitTheme();
@@ -474,7 +484,25 @@
           pseudoElement: "::view-transition-new(root)"
         });
       } catch (e) {
-        /* View Transition snapshot still resolves even if pseudo-element animate() fails */
+        try {
+          const endCircleRadius = (farthestCornerDistance * 1.28) / (1 - AMP_LATE);
+          anim = document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(${INITIAL_RADIUS_PX}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`,
+                `circle(${endCircleRadius.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`
+              ]
+            },
+            {
+              duration: DURATION_MS,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              fill: "forwards",
+              pseudoElement: "::view-transition-new(root)"
+            }
+          );
+        } catch (circleErr) {
+          /* View Transition snapshot still resolves even if pseudo-element animate() fails */
+        }
       }
 
       const waiters = [vt.finished];
@@ -482,6 +510,7 @@
         waiters.push(anim.finished.catch(() => {}));
       }
       await Promise.all(waiters);
+      void document.documentElement.offsetHeight;
     } catch (e) {
       commitTheme();
     } finally {
