@@ -101,7 +101,7 @@
       Math.max(cy, vh - cy)
     );
 
-    return { cx, cy, farthestCornerDistance, vw, vh };
+    return { cx, cy, farthestCornerDistance };
   };
 
   function buildInkKeyframes(cx, cy, farthestCornerDistance) {
@@ -361,149 +361,63 @@
     }
   };
 
-  const runFluidInkCurtain = (triggerEl, nextTheme, commitTheme) => {
-    if (
-      prefersReducedMotion() ||
-      !document.body ||
-      typeof document.createElementNS !== "function" ||
-      typeof window.requestAnimationFrame !== "function"
-    ) {
-      commitTheme();
-      void document.documentElement.offsetHeight;
-      return Promise.resolve();
+  const runFallbackInkRipple = (triggerEl, nextTheme) => {
+    if (prefersReducedMotion() || !document.body || typeof document.createElement !== "function") {
+      return;
     }
 
-    const SVG_NS = "http://www.w3.org/2000/svg";
-    const EXPAND_MS = 640;
-    const DISSOLVE_MS = 420;
-    const CURTAIN_POINTS = 48;
+    try {
+      const { cx, cy, farthestCornerDistance } = resolveOriginAndBounds(triggerEl);
+      const baseSize = 24;
+      const targetScale = Math.max(8, (farthestCornerDistance * 2.2) / baseSize);
+      const isDarkTarget = nextTheme === "dark";
 
-    const { cx, cy, farthestCornerDistance, vw, vh } = resolveOriginAndBounds(triggerEl);
-    const endRadius = Math.max(
-      (farthestCornerDistance * 1.2) / (1 - AMP_LATE),
-      (farthestCornerDistance * 1.25) / (1 - AMP_LATE)
-    );
+      const ripple = document.createElement("div");
+      ripple.setAttribute("aria-hidden", "true");
+      ripple.style.cssText = [
+        "position:fixed",
+        `left:${(cx - baseSize / 2).toFixed(1)}px`,
+        `top:${(cy - baseSize / 2).toFixed(1)}px`,
+        `width:${baseSize}px`,
+        `height:${baseSize}px`,
+        "border-radius:9999px",
+        "pointer-events:none",
+        "z-index:9974",
+        "will-change:transform,opacity",
+        isDarkTarget
+          ? "background:radial-gradient(circle, rgba(255,129,62,0.22) 0%, rgba(8,9,11,0.36) 55%, rgba(8,9,11,0) 78%)"
+          : "background:radial-gradient(circle, rgba(255,129,62,0.22) 0%, rgba(255,255,255,0.44) 55%, rgba(255,255,255,0) 78%)"
+      ].join(";");
 
-    const seed3 = Math.random() * Math.PI * 2;
-    const seed5 = Math.random() * Math.PI * 2;
-    const seed9 = Math.random() * Math.PI * 2;
-    const trig = new Array(CURTAIN_POINTS);
-    for (let p = 0; p < CURTAIN_POINTS; p++) {
-      const a = (p / CURTAIN_POINTS) * Math.PI * 2;
-      trig[p] = { a, cos: Math.cos(a), sin: Math.sin(a) };
-    }
+      document.body.appendChild(ripple);
 
-    const isDarkTarget = nextTheme === "dark";
-    const fillColor = isDarkTarget ? "#08090b" : "#ffffff";
-    const strokeColor = isDarkTarget ? "rgba(255, 129, 62, 0.55)" : "rgba(255, 129, 62, 0.45)";
-
-    const svg = document.createElementNS(SVG_NS, "svg");
-    svg.setAttribute("aria-hidden", "true");
-    svg.setAttribute("viewBox", `0 0 ${vw} ${vh}`);
-    svg.setAttribute("preserveAspectRatio", "none");
-    svg.style.cssText = [
-      "position:fixed",
-      "inset:0",
-      "width:100%",
-      "height:100%",
-      "pointer-events:none",
-      "z-index:9999",
-      "opacity:1",
-      "will-change:opacity"
-    ].join(";");
-
-    const path = document.createElementNS(SVG_NS, "path");
-    path.setAttribute("fill", fillColor);
-    path.setAttribute("stroke", strokeColor);
-    path.setAttribute("stroke-width", "2.5");
-    svg.appendChild(path);
-    document.body.appendChild(svg);
-
-    return new Promise((resolve) => {
-      let done = false;
-      let rafId = 0;
-      let safetyTimer = 0;
-      let t0 = null;
-
-      const finishAll = () => {
-        if (done) return;
-        done = true;
-        if (rafId) window.cancelAnimationFrame(rafId);
-        if (safetyTimer) window.clearTimeout(safetyTimer);
-        commitTheme();
-        if (svg.parentNode) {
-          svg.parentNode.removeChild(svg);
+      const cleanUp = () => {
+        if (ripple.parentNode) {
+          ripple.parentNode.removeChild(ripple);
         }
-        resolve();
       };
 
-      safetyTimer = window.setTimeout(finishAll, EXPAND_MS + DISSOLVE_MS + 450);
-
-      const startDissolve = () => {
-        if (done) return;
-        path.setAttribute("stroke", "none");
-        path.setAttribute("d", `M -24 -24 H ${vw + 24} V ${vh + 24} H -24 Z`);
-
-        commitTheme();
-        void document.documentElement.offsetHeight;
-
-        window.requestAnimationFrame(() => {
-          if (done) return;
-          if (typeof svg.animate === "function") {
-            const fade = svg.animate([{ opacity: 1 }, { opacity: 0 }], {
-              duration: DISSOLVE_MS,
-              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-              fill: "forwards"
-            });
-            fade.onfinish = finishAll;
-            fade.oncancel = finishAll;
-          } else {
-            svg.style.transition = `opacity ${DISSOLVE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`;
-            void svg.getBoundingClientRect();
-            svg.style.opacity = "0";
-            window.setTimeout(finishAll, DISSOLVE_MS + 40);
+      if (typeof ripple.animate === "function") {
+        const anim = ripple.animate(
+          [
+            { transform: "translate3d(0,0,0) scale(0.4)", opacity: 0.9 },
+            { transform: `translate3d(0,0,0) scale(${targetScale.toFixed(2)})`, opacity: 0 }
+          ],
+          {
+            duration: 460,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            fill: "forwards"
           }
-        });
-      };
-
-      const step = (now) => {
-        if (done) return;
-        const currentNow = typeof now === "number" ? now : Date.now();
-        if (t0 === null) t0 = currentNow;
-        const t = Math.min(1, Math.max(0, (currentNow - t0) / EXPAND_MS));
-        const eased = easeOutFluid(t);
-        const R = INITIAL_RADIUS_PX + (endRadius - INITIAL_RADIUS_PX) * eased;
-        const amp = AMP_EARLY - (AMP_EARLY - AMP_LATE) * eased;
-
-        const phase3 = seed3 + t * 4.4;
-        const phase5 = seed5 - t * 5.8;
-        const phase9 = seed9 + t * 7.2;
-
-        const pts = new Array(CURTAIN_POINTS);
-        for (let p = 0; p < CURTAIN_POINTS; p++) {
-          const item = trig[p];
-          const noise =
-            0.5 * Math.sin(3 * item.a + phase3) +
-            0.32 * Math.sin(5 * item.a + phase5) +
-            0.18 * Math.sin(9 * item.a + phase9);
-          const radius = Math.max(2, R * (1 + amp * noise));
-          pts[p] = {
-            x: cx + item.cos * radius,
-            y: cy + item.sin * radius
-          };
-        }
-
-        path.setAttribute("d", catmullRomClosed(pts));
-
-        if (t < 1) {
-          rafId = window.requestAnimationFrame(step);
-        } else {
-          startDissolve();
-        }
-      };
-
-      rafId = window.requestAnimationFrame(step);
-    });
+        );
+        anim.onfinish = cleanUp;
+        anim.oncancel = cleanUp;
+        window.setTimeout(cleanUp, 520);
+      } else {
+        cleanUp();
+      }
+    } catch (e) {
+      /* Ignore decorative ripple errors; theme already switched */
+    }
   };
 
   async function toggleThemeInk(triggerOrEvent) {
@@ -522,6 +436,14 @@
       !isSafariOrWebKit() &&
       !prefersReducedMotion();
 
+    if (!useViewTransition) {
+      applyExistingTheme(nextTheme);
+      /* Flush layout cleanly on WebKit/Safari so custom-property surfaces repaint immediately */
+      void document.documentElement.offsetHeight;
+      runFallbackInkRipple(triggerEl, nextTheme);
+      return;
+    }
+
     isAnimating = true;
     setButtonBusy(triggerEl, true);
 
@@ -534,11 +456,6 @@
     };
 
     try {
-      if (!useViewTransition) {
-        await runFluidInkCurtain(triggerEl, nextTheme, commitTheme);
-        return;
-      }
-
       const { cx, cy, farthestCornerDistance } = resolveOriginAndBounds(triggerEl);
       const keyframes = buildInkKeyframes(cx, cy, farthestCornerDistance);
 
